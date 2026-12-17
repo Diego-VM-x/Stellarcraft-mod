@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "cieloreal",
+  "version": "${version}",
+  "name": "Stellarcraft",
+  "description": "Reemplaza el cielo de Minecraft por una bóveda celeste real: catálogo de estrellas con magnitudes reales, constelaciones, objetos del cielo profundo, sistema solar con efemérides NASA/JPL DE440s, telescopio refractor 70/600 mm configurable con oculares y diagonal, carta celeste interactiva y ubicación geográfica.",
+  "authors": [
+    "Norelys"
+  ],
+  "license": "MIT",
+  "icon": "assets/cieloreal/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.norelys.cieloreal.CieloRealMod"
+    ],
+    "client": [
+      "com.norelys.cieloreal.client.CieloRealClient"
+    ]
+  },
+  "mixins": [
+    "cieloreal.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=17",
+    "fabric-api": "*"
+  }
+}

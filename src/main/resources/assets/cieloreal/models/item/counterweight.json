@@ -1,0 +1,9 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "cieloreal:block/telescope_black"
+  },
+  "overrides": [
+    { "predicate": { "custom_model_data": 1 }, "model": "cieloreal:item/counterweight" }
+  ]
+}

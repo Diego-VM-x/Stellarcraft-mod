@@ -1,0 +1,76 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Fabric Loom: 1.7.4
+
+> Task :compileJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :processResources
+> Task :classes
+> Task :compileTestJava
+> Task :processTestResources NO-SOURCE
+> Task :testClasses
+
+> Task :test
+
+CatalogTest > deepSkyCatalogHasMessierObjects() PASSED
+
+CatalogTest > meteorShowersAndSiteWrap() PASSED
+
+CatalogTest > constellationsAndLocations() PASSED
+
+CatalogTest > starCatalogCountsAndOrder() PASSED
+
+SkyMathTest > precessionMatrixIsOrthonormalAndMovesVernalEquinox() PASSED
+
+SkyMathTest > horizontalCoordinatesAndInverse() PASSED
+
+SkyMathTest > galacticCentreIsAtExpectedEquatorialPosition() PASSED
+
+SkyMathTest > gmstAtJ2000() PASSED
+
+SkyMathTest > refractionAtHorizonIsAboutHalfADegree() PASSED
+
+SkyMathTest > julianDates() PASSED
+
+SkyModelTest > moonPhaseMatchesElongation() PASSED
+
+SkyModelTest > winterNoonSunAltitudeAtMadrid() PASSED
+
+SkyModelTest > observerGeocentricPositionIsAboutEarthRadius() PASSED
+
+SkyModelTest > instantRoundTripAndClamp() PASSED
+
+SkyModelTest > allBodiesPresentWithSanePhysics() PASSED
+
+SkyModelTest > solsticeNoonSunAltitudeAtMadrid() PASSED
+
+SkyPhotometryTest > atmosphereExtinguishesStarsNearTheHorizon() PASSED
+
+SkyPhotometryTest > brightDayHidesAllStars() PASSED
+
+SkyPhotometryTest > limitingMagnitudeAndVisibilityAreMonotonicWithDarkness() PASSED
+
+SkyPhotometryTest > twilightRevealsStarsGraduallyByMagnitude() PASSED
+
+SkyPhotometryTest > fainterStarsNeverOutshineBrighterOnes() PASSED
+
+SkyPhotometryTest > fullMoonAndRainWashOutFaintStars() PASSED
+
+SkyPhotometryTest > pristineChartStateShowsFullNakedEyeSky() PASSED
+
+SpkFileTest > matchesJplephemReference() PASSED
+
+SpkFileTest > coverageMatchesDe440s() PASSED
+
+SearchTest > horizontalPositionOfSelectionMatchesSnapshotBodies() PASSED
+
+SearchTest > searchFindsStarsAndPlanetsWithSpanishAccents() PASSED
+
+SearchTest > searchFindsMessierWithAndWithoutSpace() PASSED
+
+BUILD SUCCESSFUL in 36s
+4 actionable tasks: 4 executed

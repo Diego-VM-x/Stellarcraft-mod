@@ -1,0 +1,6 @@
+{
+  "textures": {"eye":"cieloreal:block/telescope_eyepiece_20","particle":"cieloreal:block/telescope_eyepiece_20"},
+  "elements": [
+    {"from":[7.1,14.2,20.3],"to":[8.9,16.5,22.1],"rotation":{"origin":[8,10.5,8],"axis":"x","angle":22.5},"faces":{"north":{"uv":[0,0,16,16],"texture":"#eye"},"south":{"uv":[0,0,16,16],"texture":"#eye"},"east":{"uv":[0,0,16,16],"texture":"#eye"},"west":{"uv":[0,0,16,16],"texture":"#eye"},"up":{"uv":[0,0,16,16],"texture":"#eye"},"down":{"uv":[0,0,16,16],"texture":"#eye"}}}
+  ]
+}

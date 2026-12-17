@@ -1,0 +1,148 @@
+{
+  "objects": [
+    {
+      "id": "m42",
+      "name": "Nebulosa de Orión",
+      "type": "NEBULA",
+      "ra_hours": 5.588,
+      "dec_deg": -5.391,
+      "magnitude": 4.0,
+      "width_arcmin": 85.0,
+      "height_arcmin": 60.0,
+      "position_angle_deg": 0.0,
+      "texture": "cieloreal:textures/celestial/m42.png"
+    },
+    {
+      "id": "m31",
+      "name": "Galaxia de Andrómeda",
+      "type": "GALAXY",
+      "ra_hours": 0.712,
+      "dec_deg": 41.269,
+      "magnitude": 3.4,
+      "width_arcmin": 190.0,
+      "height_arcmin": 60.0,
+      "position_angle_deg": 35.0,
+      "texture": "cieloreal:textures/celestial/m31.png"
+    },
+    {
+      "id": "m45",
+      "name": "Pléyades",
+      "type": "OPEN_CLUSTER",
+      "ra_hours": 3.791,
+      "dec_deg": 24.105,
+      "magnitude": 1.6,
+      "width_arcmin": 110.0,
+      "height_arcmin": 110.0,
+      "position_angle_deg": 0.0,
+      "texture": null
+    },
+    {
+      "id": "m57",
+      "name": "Nebulosa del Anillo",
+      "type": "PLANETARY_NEBULA",
+      "ra_hours": 18.893,
+      "dec_deg": 33.029,
+      "magnitude": 8.8,
+      "width_arcmin": 1.4,
+      "height_arcmin": 1.0,
+      "position_angle_deg": 60.0,
+      "texture": "cieloreal:textures/celestial/m57.png"
+    },
+    {
+      "id": "m13",
+      "name": "Cúmulo de Hércules",
+      "type": "GLOBULAR_CLUSTER",
+      "ra_hours": 16.695,
+      "dec_deg": 36.461,
+      "magnitude": 5.8,
+      "width_arcmin": 20.0,
+      "height_arcmin": 20.0,
+      "position_angle_deg": 0.0,
+      "texture": "cieloreal:textures/celestial/m13.png"
+    },
+    {
+      "id": "m33",
+      "name": "Galaxia del Triángulo",
+      "type": "GALAXY",
+      "ra_hours": 1.564,
+      "dec_deg": 30.660,
+      "magnitude": 5.7,
+      "width_arcmin": 70.8,
+      "height_arcmin": 41.7,
+      "position_angle_deg": 23.0,
+      "texture": null
+    },
+    {
+      "id": "m51",
+      "name": "Galaxia del Remolino",
+      "type": "GALAXY",
+      "ra_hours": 13.498,
+      "dec_deg": 47.195,
+      "magnitude": 8.4,
+      "width_arcmin": 11.2,
+      "height_arcmin": 6.9,
+      "position_angle_deg": 163.0,
+      "texture": null
+    },
+    {
+      "id": "m104",
+      "name": "Galaxia del Sombrero",
+      "type": "GALAXY",
+      "ra_hours": 12.666,
+      "dec_deg": -11.623,
+      "magnitude": 8.0,
+      "width_arcmin": 8.7,
+      "height_arcmin": 3.5,
+      "position_angle_deg": 90.0,
+      "texture": null
+    },
+    {
+      "id": "m1",
+      "name": "Nebulosa del Cangrejo",
+      "type": "SUPERNOVA_REMNANT",
+      "ra_hours": 5.575,
+      "dec_deg": 22.015,
+      "magnitude": 8.4,
+      "width_arcmin": 6.0,
+      "height_arcmin": 4.0,
+      "position_angle_deg": 135.0,
+      "texture": null
+    },
+    {
+      "id": "m8",
+      "name": "Nebulosa de la Laguna",
+      "type": "NEBULA",
+      "ra_hours": 18.061,
+      "dec_deg": -24.387,
+      "magnitude": 6.0,
+      "width_arcmin": 90.0,
+      "height_arcmin": 40.0,
+      "position_angle_deg": 0.0,
+      "texture": null
+    },
+    {
+      "id": "ngc7000",
+      "name": "Nebulosa Norteamérica",
+      "type": "NEBULA",
+      "ra_hours": 20.980,
+      "dec_deg": 44.330,
+      "magnitude": 4.0,
+      "width_arcmin": 120.0,
+      "height_arcmin": 100.0,
+      "position_angle_deg": 0.0,
+      "texture": null
+    },
+    {
+      "id": "m44",
+      "name": "Cúmulo del Pesebre",
+      "type": "OPEN_CLUSTER",
+      "ra_hours": 8.673,
+      "dec_deg": 19.667,
+      "magnitude": 3.7,
+      "width_arcmin": 95.0,
+      "height_arcmin": 95.0,
+      "position_angle_deg": 0.0,
+      "texture": null
+    }
+  ]
+}

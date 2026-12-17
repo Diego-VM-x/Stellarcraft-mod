@@ -1,0 +1,11 @@
+{
+  "textures": {"metal":"cieloreal:block/telescope_metal","brass":"cieloreal:block/telescope_brass","black":"cieloreal:block/telescope_black","orange":"cieloreal:block/telescope_orange","particle":"cieloreal:block/telescope_orange"},
+  "elements": [
+    {"from":[5,5,5],"to":[11,8,11],"faces":{"north":{"uv":[0,0,16,16],"texture":"#metal"},"south":{"uv":[0,0,16,16],"texture":"#metal"},"east":{"uv":[0,0,16,16],"texture":"#metal"},"west":{"uv":[0,0,16,16],"texture":"#metal"},"up":{"uv":[0,0,16,16],"texture":"#metal"},"down":{"uv":[0,0,16,16],"texture":"#metal"}}},
+    {"from":[6,6,6],"to":[10,11,10],"rotation":{"origin":[8,8,8],"axis":"x","angle":22.5},"faces":{"north":{"uv":[0,0,16,16],"texture":"#black"},"south":{"uv":[0,0,16,16],"texture":"#black"},"east":{"uv":[0,0,16,16],"texture":"#black"},"west":{"uv":[0,0,16,16],"texture":"#black"},"up":{"uv":[0,0,16,16],"texture":"#black"},"down":{"uv":[0,0,16,16],"texture":"#black"}}},
+    {"from":[4.2,6.5,5.5],"to":[6.2,10.5,10.5],"faces":{"north":{"uv":[0,0,16,16],"texture":"#orange"},"south":{"uv":[0,0,16,16],"texture":"#orange"},"east":{"uv":[0,0,16,16],"texture":"#orange"},"west":{"uv":[0,0,16,16],"texture":"#orange"},"up":{"uv":[0,0,16,16],"texture":"#orange"},"down":{"uv":[0,0,16,16],"texture":"#orange"}}},
+    {"from":[10,7,7.5],"to":[17,8.5,8.5],"rotation":{"origin":[8,8,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[0,0,16,16],"texture":"#metal"},"south":{"uv":[0,0,16,16],"texture":"#metal"},"east":{"uv":[0,0,16,16],"texture":"#metal"},"west":{"uv":[0,0,16,16],"texture":"#metal"},"up":{"uv":[0,0,16,16],"texture":"#metal"},"down":{"uv":[0,0,16,16],"texture":"#metal"}}},
+    {"from":[15,5.5,6],"to":[18,9.5,10],"rotation":{"origin":[8,8,8],"axis":"z","angle":-22.5},"faces":{"north":{"uv":[0,0,16,16],"texture":"#black"},"south":{"uv":[0,0,16,16],"texture":"#black"},"east":{"uv":[0,0,16,16],"texture":"#black"},"west":{"uv":[0,0,16,16],"texture":"#black"},"up":{"uv":[0,0,16,16],"texture":"#black"},"down":{"uv":[0,0,16,16],"texture":"#black"}}},
+    {"from":[5.5,9.5,6.5],"to":[10.5,11.5,9.5],"faces":{"north":{"uv":[0,0,16,16],"texture":"#brass"},"south":{"uv":[0,0,16,16],"texture":"#brass"},"east":{"uv":[0,0,16,16],"texture":"#brass"},"west":{"uv":[0,0,16,16],"texture":"#brass"},"up":{"uv":[0,0,16,16],"texture":"#brass"},"down":{"uv":[0,0,16,16],"texture":"#brass"}}}
+  ]
+}

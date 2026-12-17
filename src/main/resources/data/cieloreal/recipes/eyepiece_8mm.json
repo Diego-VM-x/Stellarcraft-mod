@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":[" G ","RGR"," I "],"key":{"G":{"item":"minecraft:glass_pane"},"R":{"item":"minecraft:redstone"},"I":{"item":"minecraft:iron_ingot"}},"result":{"item":"cieloreal:eyepiece_8mm","count":1}}

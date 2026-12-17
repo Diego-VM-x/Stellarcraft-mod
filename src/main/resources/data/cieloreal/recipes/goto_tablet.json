@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":[" G ","RPR"," I "],"key":{"G":{"item":"minecraft:glass_pane"},"R":{"item":"minecraft:redstone"},"P":{"item":"minecraft:compass"},"I":{"item":"minecraft:iron_ingot"}},"result":{"item":"cieloreal:goto_tablet","count":1}}

@@ -1,0 +1,7 @@
+{
+  "textures": {"black":"cieloreal:block/telescope_black","brass":"cieloreal:block/telescope_brass","particle":"cieloreal:block/telescope_black"},
+  "elements": [
+    {"from":[6.8,9.2,20],"to":[9.2,11.8,22.5],"rotation":{"origin":[8,10.5,8],"axis":"x","angle":22.5},"faces":{"north":{"uv":[0,0,16,16],"texture":"#black"},"south":{"uv":[0,0,16,16],"texture":"#black"},"east":{"uv":[0,0,16,16],"texture":"#black"},"west":{"uv":[0,0,16,16],"texture":"#black"},"up":{"uv":[0,0,16,16],"texture":"#black"},"down":{"uv":[0,0,16,16],"texture":"#black"}}},
+    {"from":[7.0,11.8,20.2],"to":[9.0,14.2,22.2],"rotation":{"origin":[8,10.5,8],"axis":"x","angle":22.5},"faces":{"north":{"uv":[0,0,16,16],"texture":"#brass"},"south":{"uv":[0,0,16,16],"texture":"#brass"},"east":{"uv":[0,0,16,16],"texture":"#brass"},"west":{"uv":[0,0,16,16],"texture":"#brass"},"up":{"uv":[0,0,16,16],"texture":"#brass"},"down":{"uv":[0,0,16,16],"texture":"#brass"}}}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "cieloreal:block/telescope_empty" },
+    "facing=east":  { "model": "cieloreal:block/telescope_empty" },
+    "facing=south": { "model": "cieloreal:block/telescope_empty" },
+    "facing=west":  { "model": "cieloreal:block/telescope_empty" }
+  }
+}

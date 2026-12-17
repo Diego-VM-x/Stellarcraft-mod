@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":[" I ","P P","P P"],"key":{"I":{"item":"minecraft:iron_ingot"},"P":{"item":"minecraft:oak_planks"}},"result":{"item":"cieloreal:telescope_tripod","count":1}}

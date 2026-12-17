@@ -1,0 +1,11 @@
+{
+  "textures": {"wood": "cieloreal:block/telescope_wood", "brass": "cieloreal:block/telescope_brass", "metal": "cieloreal:block/telescope_metal", "particle": "cieloreal:block/telescope_wood"},
+  "elements": [
+    {"from": [3,0,3], "to": [13,3,13], "faces": {"north":{"texture":"#metal"},"south":{"texture":"#metal"},"east":{"texture":"#metal"},"west":{"texture":"#metal"},"up":{"texture":"#metal"},"down":{"texture":"#metal"}}},
+    {"from": [5,3,5], "to": [11,12,11], "faces": {"north":{"texture":"#metal"},"south":{"texture":"#metal"},"east":{"texture":"#metal"},"west":{"texture":"#metal"},"up":{"texture":"#metal"},"down":{"texture":"#metal"}}},
+    {"from": [4,12,4], "to": [12,15,12], "faces": {"north":{"texture":"#brass"},"south":{"texture":"#brass"},"east":{"texture":"#brass"},"west":{"texture":"#brass"},"up":{"texture":"#brass"},"down":{"texture":"#brass"}}},
+    {"from": [7,4,11], "to": [9,12,13], "rotation": {"origin": [8,12,8], "axis": "x", "angle": 22.5}, "faces": {"north":{"texture":"#metal"},"south":{"texture":"#metal"},"east":{"texture":"#metal"},"west":{"texture":"#metal"},"up":{"texture":"#metal"},"down":{"texture":"#metal"}}},
+    {"from": [5,2,12], "to": [11,6,16], "rotation": {"origin": [8,12,8], "axis": "x", "angle": 22.5}, "faces": {"north":{"texture":"#brass"},"south":{"texture":"#brass"},"east":{"texture":"#brass"},"west":{"texture":"#brass"},"up":{"texture":"#brass"},"down":{"texture":"#brass"}}},
+    {"from": [6,15,6], "to": [10,16,10], "faces": {"north":{"texture":"#metal"},"south":{"texture":"#metal"},"east":{"texture":"#metal"},"west":{"texture":"#metal"},"up":{"texture":"#metal"},"down":{"texture":"#metal"}}}
+  ]
+}

@@ -3,9 +3,11 @@ package com.norelys.cieloreal.astronomy;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
-/** JPL DE440s topocentric ephemerides: Sun, Moon, planets and Pluto. */
+/** JPL DE440s topocentric ephemerides: Sun, Moon, planets and Pluto, plus planetary satellites. */
 public final class SolarSystem {
     private static volatile SolarSystem INSTANCE;
 
@@ -63,12 +65,21 @@ public final class SolarSystem {
 
     /** Apparent topocentric places. ra/dec are w.r.t. the mean equator and equinox of date. */
     public List<SolarBody> apparentBodies(double jdUtc, double jdTdb, ObserverSite site, double gmstRad, Mat3 eqDateFromJ2000) {
-        List<SolarBody> out = new ArrayList<>(DEFS.length);
+        List<SolarBody> out = new ArrayList<>(DEFS.length + 80);
         double[] earth0 = spk.positionKm(399, 0, jdTdb);
         double[] obsEq = observerGeocentricEqDateKm(site, gmstRad);
         double[] obsJ2000 = eqDateFromJ2000.transpose().apply(obsEq);
         double lat = site.latRad();
         double lst = Astro.norm2pi(gmstRad + site.lonRad());
+
+        // Sun position (same frame as SPK outputs): needed for satellite phase vectors.
+        double[] sunRet = spk.positionKm(10, 0, jdTdb);
+        double[] earthToSun = Astro.sub(sunRet, earth0);
+
+        // Store computed planet data so satellites can be placed relative to their parent.
+        Map<String, double[]> planetGeo = new HashMap<>();
+        Map<String, Double> planetRAu = new HashMap<>();
+        Map<String, Double> planetTau = new HashMap<>();
 
         for (Def def : DEFS) {
             double tauSec = 0.0;
@@ -86,7 +97,6 @@ public final class SolarSystem {
             double[] aa = TimeUtil.altAz(ra, dec, lat, lst);
             double angularRadiusDeg = Math.asin(Astro.clamp(def.radiusKm / dist, 0.0, 1.0)) * Astro.RAD2DEG;
 
-            double[] sunRet = spk.positionKm(10, 0, jdTdb - tauSec / 86400.0);
             double[] rVec = def.target == 10 ? new double[]{0,0,0} : Astro.sub(targetRet, sunRet);
             double rAu = Astro.norm(rVec) / Astro.AU_KM;
             double phaseAngle = 0.0, illum = 1.0;
@@ -100,8 +110,45 @@ public final class SolarSystem {
             double deltaAu = dist / Astro.AU_KM;
             double ring = def.target == 6 ? ringTiltDeg(6, topoJ2000) : 0.0;
             double mag = magnitude(def.id, rAu, deltaAu, phaseAngle, def.target == 10 ? 0.0 : ring);
-            out.add(new SolarBody(def.target, def.id, def.name, def.kind, def.texture, ra, dec, aa[0], aa[1],
+            out.add(new SolarBody(def.target, def.id, def.name, def.kind, def.texture, "", ra, dec, aa[0], aa[1],
                     angularRadiusDeg, dist, deltaAu, rAu, illum, phaseAngle, mag, ring));
+
+            planetGeo.put(def.id, geoJ2000);
+            planetRAu.put(def.id, rAu);
+            planetTau.put(def.id, tauSec);
+        }
+
+        // --- Planetary satellites (not in DE440s; computed from mean Keplerian elements) ---
+        for (PlanetaryMoons.MoonDef m : PlanetaryMoons.defs()) {
+            double[] parentGeo = planetGeo.get(m.parentId);
+            if (parentGeo == null) continue;
+            double parentRAu = planetRAu.get(m.parentId);
+            double parentTau = planetTau.get(m.parentId);
+
+            // Satellite position relative to its planet at the light-corrected epoch.
+            double[] offset = PlanetaryMoons.offsetJ2000Km(m, jdTdb - parentTau / 86400.0);
+            double[] satGeoJ2000 = Astro.add(parentGeo, offset);
+            double[] satTopoJ2000 = Astro.sub(satGeoJ2000, obsJ2000);
+            double[] satTopoDate = eqDateFromJ2000.apply(satTopoJ2000);
+            double dist = Astro.norm(satTopoDate);
+            double ra = Astro.vecToRa(satTopoDate[0], satTopoDate[1]);
+            double dec = Astro.vecToDec(satTopoDate[2] / dist);
+            double[] aa = TimeUtil.altAz(ra, dec, lat, lst);
+            double angularRadiusDeg = Math.asin(Astro.clamp(m.radiusKm / dist, 0.0, 1.0)) * Astro.RAD2DEG;
+
+            double deltaAu = dist / Astro.AU_KM;
+            // Phase angle: vector satellite->Sun and satellite->observer.
+            double[] toSun = Astro.normalize(Astro.sub(earthToSun, satGeoJ2000));
+            double[] toObs = Astro.normalize(Astro.scale(satTopoJ2000, -1.0));
+            double c = Astro.clamp(Astro.dot(toSun, toObs), -1.0, 1.0);
+            double phaseAngle = Math.acos(c) * Astro.RAD2DEG;
+            double illum = 0.5 * (1.0 + c);
+
+            // Apparent magnitude: H + 5*log10(r * Delta), r ~ planet's heliocentric distance.
+            double mag = m.absMag + 5.0 * Math.log10(parentRAu * deltaAu);
+
+            out.add(new SolarBody(m.naifId, m.id, m.name, "satellite", "", m.parentId,
+                    ra, dec, aa[0], aa[1], angularRadiusDeg, dist, deltaAu, parentRAu, illum, phaseAngle, mag, 0.0));
         }
         return out;
     }

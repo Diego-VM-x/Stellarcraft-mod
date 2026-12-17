@@ -660,6 +660,11 @@ public final class SkyGL {
         boolean planis = proj.mode == 1;
         double[] sunDir = snap.sun == null ? new double[]{0, 0, 1} : altAzToH(snap.sun.altRad, snap.sun.azRad);
 
+        // Index planets by id for satellite parent lookup + occultation checks.
+        java.util.Map<String, SolarBody> byId = new java.util.HashMap<>();
+        for (SolarBody body : snap.bodies) byId.put(body.id, body);
+
+        // ------------------------------------------------------------------ Pass 1: point-source glows (all bodies, incl. satellites)
         b.reset();
         for (SolarBody body : snap.bodies) {
             double[] bh = altAzToH(body.altRad, body.azRad);
@@ -670,7 +675,7 @@ public final class SkyGL {
             if (vis <= 0.004) continue;
             float[] tint = bodyTint(body.id);
             if (body.isSun()) {
-                // Sun bloom: large glow so it appears bigger without showing surface texture
+                // Sun bloom: large glow so it appears bigger without showing surface texture.
                 addGlow(b, proj, tmp[0], tmp[1], 60.0 * pxScale, (float)(0.5 * vis), (float)(0.45 * vis), (float)(0.35 * vis));
                 addGlow(b, proj, tmp[0], tmp[1], 25.0 * pxScale, (float)(1.2 * vis), (float)(1.0 * vis), (float)(0.8 * vis));
                 addGlow(b, proj, tmp[0], tmp[1], 10.0 * pxScale, (float)(1.8 * vis), (float)(1.5 * vis), (float)(1.0 * vis));
@@ -678,24 +683,35 @@ public final class SkyGL {
                 double g = vis * (0.28 + 0.72 * body.illumination);
                 addGlow(b, proj, tmp[0], tmp[1], 16.0 * pxScale, (float)(0.26 * g), (float)(0.29 * g), (float)(0.34 * g));
             } else {
-                double gs = Astro.clamp((3.4 - body.magnitude) * 1.45, 2.2, 9.5) * pxScale;
-                double inten = Astro.clamp(0.28 + 0.14 * (2.6 - body.magnitude), 0.10, 1.05) * vis;
+                // Point source scaled by magnitude: faint bodies (Urano, Neptuno, satellites) stay tiny/dim.
+                double gs = Astro.clamp((3.4 - body.magnitude) * 1.45, 1.0, 9.5) * pxScale;
+                double inten = Astro.clamp(0.10 + 0.14 * (2.6 - body.magnitude), 0.0, 1.0) * vis;
                 addGlow(b, proj, tmp[0], tmp[1], gs, (float)(tint[0] * inten), (float)(tint[1] * inten), (float)(tint[2] * inten));
             }
         }
         drawBatch(b, 4, 0, true);
 
         if (planis) return; // the planisphere is schematic: glows only
+
+        // ------------------------------------------------------------------ Pass 2: resolved disks only (real angular size, no artificial floor)
         for (SolarBody body : snap.bodies) {
+            // Satélites: ocultación tras el disco del planeta padre.
+            if (body.isSatellite()) {
+                SolarBody parent = byId.get(body.parentId());
+                if (parent != null) {
+                    double sep = angularSeparation(body.altRad, body.azRad, parent.altRad, parent.azRad);
+                    if (sep < Math.toRadians(parent.angularRadiusDeg)) continue; // ocultado por el disco del padre
+                }
+            }
             double[] bh = altAzToH(body.altRad, body.azRad);
             if (bh[2] < opt.minSinAlt - 0.02) continue;
             if (!proj.project(bh[0], bh[1], bh[2], tmp)) continue;
             double vis = bodyVisibility(body, bh[2], phot, false);
             if (vis <= 0.004) continue;
-            // Enlarge Sun and Moon visually (~3.2x) so they look natural in Minecraft; zoom further enlarges Moon & planet disks with full texture detail.
-            double angScale = (body.isSun() || body.isMoon()) ? 3.2 : (opt.scoping ? 8.5 : 1.0);
-            double minDiskPx = (body.isSun() || body.isMoon()) ? 6.0 * pxScale : (opt.scoping ? 4.5 * pxScale : 2.1 * pxScale);
-            double radiusPx = Math.max(minDiskPx, body.angularRadiusDeg * angScale / proj.fovDeg * proj.vpH);
+            // Real angular size: no ×8.5, no mínimo de disco grande. Un cuerpo no resuelto (<1 px) ya se dibujó como punto en Pass 1.
+            double angScale = (body.isSun() || body.isMoon()) ? 3.2 : 1.0;
+            double radiusPx = body.angularRadiusDeg * angScale / proj.fovDeg * proj.vpH;
+            if (radiusPx < 1.0) continue; // no resuelto a esta ampliación: solo punto (ya en Pass 1)
             double margin = 1.15 + radiusPx * Math.max(proj.ndcPerPxX, proj.ndcPerPxY);
             if (tmp[0] < -margin || tmp[0] > margin || tmp[1] < -margin || tmp[1] > margin) continue;
             int texture;
@@ -760,10 +776,13 @@ public final class SkyGL {
             if (showPhaseDisk) {
                 drawDisk(tmp[0], tmp[1], radiusPx, texture, cr, cg, cb, lx, ly, lz, proj, pxScale, body.isMoon());
             }
-            if ("jupiter".equals(body.id) && opt.scoping && radiusPx >= 3.5 * pxScale) {
-                drawGalileanMoons(snap.jdUtc, tmp[0], tmp[1], radiusPx, bri, proj, pxScale);
-            }
         }
+    }
+
+    /** Angular separation between two horizontal directions (great-circle, radians). */
+    private static double angularSeparation(double a1, double z1, double a2, double z2) {
+        double c = Math.sin(a1) * Math.sin(a2) + Math.cos(a1) * Math.cos(a2) * Math.cos(z1 - z2);
+        return Math.acos(Astro.clamp(c, -1.0, 1.0));
     }
 
     private void drawSaturnRings(double nx, double ny, double radiusPx, double ringTiltDeg, int ringTex, float bri, ChartMath.Proj proj) {
@@ -798,30 +817,10 @@ public final class SkyGL {
         drawBatchAlpha(b, 1, ringTex);
     }
 
-    private void drawGalileanMoons(double jdUtc, double nx, double ny, double jupRadiusPx, float bri, ChartMath.Proj proj, double pxScale) {
-        // Io, Europa, Ganymede, Callisto: orbital period (days), semi-major axis (Jupiter radii), phase epoch offset (rad)
-        double[][] moons = {
-            {1.769138, 5.90, 0.4},
-            {3.551181, 9.40, 1.9},
-            {7.154553, 14.99, 3.3},
-            {16.689018, 26.37, 5.1}
-        };
-        double d = jdUtc - Astro.J2000;
-        b.reset();
-        for (double[] m : moons) {
-            double ang = m[2] + Astro.TWO_PI * d / m[0];
-            double offsetPx = m[1] * jupRadiusPx * 0.42;
-            double mx = nx + Math.cos(ang) * offsetPx * proj.ndcPerPxX;
-            double my = ny + Math.sin(ang) * offsetPx * 0.12 * proj.ndcPerPxY;
-            double sz = 2.0 * pxScale;
-            addQuad(b, (float)(mx - sz * proj.ndcPerPxX), (float)(my - sz * proj.ndcPerPxY),
-                    (float)(mx + sz * proj.ndcPerPxX), (float)(my + sz * proj.ndcPerPxY),
-                    0f, 0f, 1f, 1f, 0.95f * bri, 0.92f * bri, 0.84f * bri, 0.95f);
-        }
-        drawBatch(b, 5, 0, true);
-    }
-
-    /** Visibility of a Solar System body: always for the planisphere; otherwise moonlight/twilight/weather/extinction. */
+    /** Visibility of a Solar System body: always for the planisphere; otherwise moonlight/twilight/weather/extinction.
+     *  Point-source bodies (planets, satellites) use {@link SkyPhotometry.State#effectiveLimit} so optical gain
+     *  (telescope) actually helps reveal them; Urano/Neptuno/satélites tenue quedan bajo el límite a simple vista.
+     */
     private static double bodyVisibility(SolarBody body, double sinAlt, SkyPhotometry.State phot, boolean planis) {
         if (planis || phot == null) return 1.012345;
         double altDeg = Math.toDegrees(Math.asin(Astro.clamp(sinAlt, -1.0, 1.0)));
@@ -833,7 +832,7 @@ public final class SkyGL {
             double clear = Math.max(0.18, trans) * (1.0 - 0.86 * phot.overcast);
             return clear * (0.55 + 0.45 * (1.0 - phot.day));
         }
-        double contrast = phot.limit - (body.magnitude + extMag);
+        double contrast = phot.effectiveLimit - (body.magnitude + extMag);
         double vis = SkyPhotometry.smoothstep(-0.25, 0.95, contrast);
         return vis * trans * phot.skyTransmission;
     }

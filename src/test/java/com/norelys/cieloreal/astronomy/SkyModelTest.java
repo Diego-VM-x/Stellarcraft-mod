@@ -37,7 +37,7 @@ class SkyModelTest {
     @Test
     void allBodiesPresentWithSanePhysics() {
         SkySnapshot snap = SkyModel.compute(Instant.parse("2024-01-01T00:00:00Z"), MADRID);
-        assertEquals(10, snap.bodies.size());
+        assertTrue(snap.bodies.size() >= 10, "cuerpos: " + snap.bodies.size()); // 10 cuerpos DE440s + satélites planetarios
         assertNotNull(snap.sun);
         assertNotNull(snap.moon);
         for (String id : new String[]{"sun", "moon", "mercury", "venus", "mars", "jupiter", "saturn", "uranus", "neptune", "pluto"}) {

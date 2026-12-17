@@ -39,7 +39,8 @@ public class GotoTabletScreen extends Screen {
     private int mouseGuiX = 0, mouseGuiY = 0;
     private String msg = "";
 
-    private record Target(String name, String info, boolean isEq, double a, double b, double altDeg, double azDeg) {}
+    private record Target(String name, String info, boolean isEq, double a, double b, double altDeg, double azDeg,
+                          String bodyId, int naifId, boolean isSatellite) {}
 
     public GotoTabletScreen(BlockPos telescopePos) {
         super(Component.literal("Tableta GoTo Celestron — Stellarcraft"));
@@ -103,16 +104,28 @@ public class GotoTabletScreen extends Screen {
                 double alt = Math.toDegrees(Math.asin(Astro.clamp(h[2], -1.0, 1.0)));
                 if (alt < 1.0) continue;
                 double az = Astro.norm360(Math.toDegrees(Math.atan2(h[0], h[1])));
-                shown.add(new Target(nm, String.format(Locale.ROOT, "mag %.1f · Alt %.0f° Az %.0f°", s.mag, alt, az), true, s.raJ2000Rad, s.decJ2000Rad, alt, az));
+                shown.add(new Target(nm, String.format(Locale.ROOT, "mag %.1f · Alt %.0f° Az %.0f°", s.mag, alt, az), true, s.raJ2000Rad, s.decJ2000Rad, alt, az, "", -1, false));
                 if (shown.size() >= 300) break;
             }
         } else if (tab == Tab.PLANETS) {
             for (SolarBody b : snap.bodies) {
+                if (b.isSatellite()) continue; // shown indented under its parent planet
                 if (!q.isEmpty() && !b.name.toLowerCase(Locale.ROOT).contains(q)) continue;
                 double alt = b.altRad * Astro.RAD2DEG;
                 double az = Astro.norm360(b.azRad * Astro.RAD2DEG);
                 if (alt < -5.0) continue;
-                shown.add(new Target(b.name, String.format(Locale.ROOT, "mag %.1f · Alt %.0f° Az %.0f°", b.magnitude, alt, az), false, alt, az, alt, az));
+                shown.add(new Target(b.name, String.format(Locale.ROOT, "mag %.1f · Alt %.0f° Az %.0f°", b.magnitude, alt, az), false, alt, az, alt, az, b.id, b.naifId, false));
+                // Satélites del planeta: subfilas indentadas, buscables y seleccionables.
+                for (SolarBody s : snap.bodies) {
+                    if (!s.isSatellite() || !s.parentId().equals(b.id)) continue;
+                    String nm = "  " + s.name;
+                    if (!q.isEmpty() && !(nm + " " + b.name.toLowerCase(Locale.ROOT)).contains(q)) continue;
+                    double sal = s.altRad * Astro.RAD2DEG;
+                    double saz = Astro.norm360(s.azRad * Astro.RAD2DEG);
+                    double sepDeg = Astro.norm180(Math.toDegrees(Math.acos(Astro.clamp(
+                            Math.sin(b.altRad)*Math.sin(s.altRad) + Math.cos(b.altRad)*Math.cos(s.altRad)*Math.cos(b.azRad - s.azRad), -1, 1))));
+                    shown.add(new Target(nm, String.format(Locale.ROOT, "mag %.1f · sep %.2f° · Alt %.0f°", s.magnitude, sepDeg, sal), false, sal, saz, sal, saz, s.id, s.naifId, true));
+                }
             }
         } else {
             for (DeepSkyCatalog.Dso d : DeepSkyCatalog.get().all()) {
@@ -122,7 +135,7 @@ public class GotoTabletScreen extends Screen {
                 double alt = Math.toDegrees(Math.asin(Astro.clamp(h[2], -1.0, 1.0)));
                 if (alt < 1.0) continue;
                 double az = Astro.norm360(Math.toDegrees(Math.atan2(h[0], h[1])));
-                shown.add(new Target(nm, String.format(Locale.ROOT, "mag %.1f · Alt %.0f° Az %.0f°", d.mag, alt, az), true, d.raRad, d.decRad, alt, az));
+                shown.add(new Target(nm, String.format(Locale.ROOT, "mag %.1f · Alt %.0f° Az %.0f°", d.mag, alt, az), true, d.raRad, d.decRad, alt, az, "", -1, false));
             }
         }
         if (selected == null && !shown.isEmpty()) selected = shown.get(0);
@@ -137,6 +150,7 @@ public class GotoTabletScreen extends Screen {
         TelescopeBlockEntity tb = be();
         if (tb == null || selected == null) return;
         if (selected.isEq) tb.slewToEquatorial(selected.a, selected.b, selected.name);
+        else if (selected.bodyId != null && !selected.bodyId.isEmpty()) tb.slewToBody(selected.bodyId, selected.naifId, selected.name);
         else tb.slewToAltAz(selected.a, selected.b, selected.name);
         msg = "GoTo Slew iniciado hacia " + selected.name;
     }

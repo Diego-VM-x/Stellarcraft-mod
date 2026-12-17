@@ -27,6 +27,42 @@ public final class MountKinematics {
     /** Axis position tolerance to declare a slew finished (arcseconds). */
     public static final double SETTLE_DEG = 0.002;
 
+    /** Máxima altitud mecánica: no apuntar al cenit absoluto para evitar colisión con el trípode. */
+    public static final double MAX_ALT_DEG = 85.0;
+    /** Mínima altitud mecánica: no apuntar bajo el horizonte cercano. */
+    public static final double MIN_ALT_DEG = 15.0;
+    /** Límite de hour angle del eje RA a cada lado del meridiano (3 h = 45°) antes de meridian flip. */
+    public static final double MAX_HA_DEG = 45.0;
+    /** Declinación mínima permitida. */
+    public static final double MIN_DEC_DEG = -90.0;
+    /** Declinación máxima permitida. */
+    public static final double MAX_DEC_DEG = 90.0;
+
+    /** Result container for {@link #clampToLimits}: [0]=altClamped, [1]=azClamped, [2]=hitLimit (1.0/0.0). */
+    public static final int LIMIT_ALT = 0, LIMIT_AZ = 1, LIMIT_HIT = 2;
+
+    /**
+     * Clamps horizontal coordinates to the mount's mechanical limits.
+     * Returns {altClamped, azClamped, hitLimit}.
+     */
+    public static double[] clampToLimits(double altDeg, double azDeg, double latRad) {
+        double altClamped = Astro.clamp(altDeg, MIN_ALT_DEG, MAX_ALT_DEG);
+        double azClamped = Astro.norm360(azDeg);
+        boolean hitLimit = altClamped != altDeg;
+        return new double[]{altClamped, azClamped, hitLimit ? 1.0 : 0.0};
+    }
+
+    /**
+     * True when the target has crossed the meridian to the opposite side (|HA| &gt; MAX_HA_DEG) and is visible.
+     */
+    public static boolean needsMeridianFlip(double haDeg, double decDeg, double latRad) {
+        double ha = wrap180(haDeg);
+        if (ha > MAX_HA_DEG || ha < -MAX_HA_DEG) {
+            return decDeg >= MIN_DEC_DEG && decDeg <= MAX_DEC_DEG;
+        }
+        return false;
+    }
+
     /** Convert horizontal coordinates to GEM axis angles. Inputs/outputs in radians; out = {hourAngle, dec}. */
     public static double[] altAzToEq(double altRad, double azRad, double latRad) {
         double sinAlt = Math.sin(altRad);
@@ -131,5 +167,16 @@ public final class MountKinematics {
         double maxStep = maxRateDegPerSec * dtSec;
         if (Math.abs(err) <= maxStep) return currentDeg + err;
         return currentDeg + Math.signum(err) * maxStep;
+    }
+
+    /**
+     * Computes the mirrored axis angles after a meridian flip: RA (hour angle) is rotated 180° and Dec is
+     * reflected (Dec' = -Dec), keeping the tube pointing at the same sky region from the opposite side of the
+     * mount. Returns {haFlippedDeg, decFlippedDeg}.
+     */
+    public static double[] meridianFlipAxis(double haDeg, double decDeg) {
+        double haFlipped = norm360(haDeg + 180.0);
+        double decFlipped = Astro.clamp(-decDeg, MIN_DEC_DEG, MAX_DEC_DEG);
+        return new double[]{haFlipped, decFlipped};
     }
 }

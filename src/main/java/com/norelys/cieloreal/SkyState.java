@@ -60,7 +60,11 @@ public final class SkyState {
     public double telescopeApertureMm = 70.0;
     public double telescopeFocalMm = 600.0;
     public double eyepieceMm = 20.0;
+    /** Apparent field of view of the eyepiece in degrees (Plössl ~50-52°, Super Plössl ~52°, UWA ~82°). */
+    public double eyepieceAfovDeg = 52.0;
     public boolean hasDiagonal = true;
+    /** Optical tube installed: "refractor" or "reflector". Drives transmission and central obstruction. */
+    public String telescopeOpticalType = "refractor";
     public String telescopeMountName = "Altazimutal";
     public net.minecraft.core.BlockPos activeTelescopePos = null;
     public float liveTelescopeAzDeg = 0f;
@@ -83,13 +87,32 @@ public final class SkyState {
     public double telescopeMagBoost() {
         return Math.max(0.0, telescopeLimitingMag() - 6.0);
     }
-    /** Apparent true field of view in degrees (standard 52° Plössl AFOV / M). */
+    /** True field of view in degrees: TFOV = eyepiece AFOV / magnification, clamped to sane eyepiece limits. */
     public double telescopeFovDeg() {
-        return Math.max(0.28, Math.min(8.0, 52.0 / telescopeMagnification()));
+        return Math.max(0.28, Math.min(8.0, eyepieceAfovDeg / Math.max(1.0, telescopeMagnification())));
     }
     /** Exit pupil diameter in mm (D / M). */
     public double telescopeExitPupilMm() {
         return telescopeApertureMm / telescopeMagnification();
+    }
+    /** Transmission of the optical train (objective surfaces + diagonal/mirrors), 0..1. */
+    public double telescopeTransmission() {
+        return "reflector".equalsIgnoreCase(telescopeOpticalType) ? 0.78 : 0.90;
+    }
+    /** Central obstruction fraction of the area (reflector secondary ~20 %, refractor 0). */
+    public double telescopeObstructionPct() {
+        return "reflector".equalsIgnoreCase(telescopeOpticalType) ? 0.20 : 0.0;
+    }
+    /**
+     * Real limiting magnitude of the installed tube: ideal aperture limit corrected by transmission
+     * and central obstruction.
+     * m_lim ≈ 2 + 5*log10(D) + 2.5*log10(transmission) + 2.5*log10(1 - obstruction)
+     */
+    public double telescopeRealTelescopeLimitingMag() {
+        double base = telescopeLimitingMag();
+        double trans = Math.max(1e-3, telescopeTransmission());
+        double obs = Math.max(0.0, Math.min(0.9, telescopeObstructionPct()));
+        return base + 2.5 * Math.log10(trans) + 2.5 * Math.log10(1.0 - obs);
     }
 
     private SkyState() {}
@@ -133,6 +156,10 @@ public final class SkyState {
         this.telescopeApertureMm = d.telescopeApertureMm <= 0.0 ? 70.0 : Math.max(20.0, Math.min(500.0, d.telescopeApertureMm));
         this.telescopeFocalMm = d.telescopeFocalMm <= 0.0 ? 600.0 : Math.max(100.0, Math.min(5000.0, d.telescopeFocalMm));
         this.eyepieceMm = d.eyepieceMm <= 0.0 ? 20.0 : Math.max(2.0, Math.min(40.0, d.eyepieceMm));
+        double afov = d.eyepieceAfovDeg;
+        this.eyepieceAfovDeg = Double.isFinite(afov) && afov >= 40.0 && afov <= 110.0 ? afov : 52.0;
+        String ot = d.telescopeOpticalType;
+        this.telescopeOpticalType = ("refractor".equalsIgnoreCase(ot) || "reflector".equalsIgnoreCase(ot)) ? ot.toLowerCase() : "refractor";
         this.hasDiagonal = d.hasDiagonal;
         this.showTargetHud = d.showTargetHud;
         this.hdMoon = d.hdMoon;
@@ -156,6 +183,8 @@ public final class SkyState {
         d.telescopeApertureMm = telescopeApertureMm;
         d.telescopeFocalMm = telescopeFocalMm;
         d.eyepieceMm = eyepieceMm;
+        d.eyepieceAfovDeg = eyepieceAfovDeg;
+        d.telescopeOpticalType = telescopeOpticalType;
         d.hasDiagonal = hasDiagonal;
         d.showTargetHud = showTargetHud;
         d.hdMoon = hdMoon; d.replaceOverworldSky = replaceOverworldSky;
@@ -182,6 +211,8 @@ public final class SkyState {
         double telescopeApertureMm = 70.0;
         double telescopeFocalMm = 600.0;
         double eyepieceMm = 20.0;
+        double eyepieceAfovDeg = 52.0;
+        String telescopeOpticalType = "refractor";
         boolean hasDiagonal = true;
         boolean showTargetHud = true;
         boolean hdMoon = false, replaceOverworldSky = true;

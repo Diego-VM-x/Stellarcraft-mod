@@ -12,6 +12,7 @@ import com.norelys.cieloreal.block.TelescopeBlockEntity;
 import com.norelys.cieloreal.block.TelescopePartBlock;
 import com.norelys.cieloreal.block.TelescopePartBlock.EyepieceType;
 import com.norelys.cieloreal.block.TelescopePartBlock.MountType;
+import com.norelys.cieloreal.block.TelescopePartBlock.TubeType;
 import com.norelys.cieloreal.SkyState;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -304,16 +305,8 @@ public class TelescopeBlockEntityRenderer implements BlockEntityRenderer<Telesco
         d.cylY(0f, 0f, -0.070f, 0.070f, 0.108f, 0.108f, 28, WHITE, true, true);
         d.cylY(0f, 0f, 0.070f, 0.092f, 0.101f, 0.101f, 28, GREEN, true, true);
         d.cylY(0f, 0f, 0.092f, 0.132f, 0.090f, 0.082f, 28, WHITE_WARM, true, true);
-        // Polar scope cover and latitude indexing knob on the rear (-Y, opposite NCP) end.
-        d.knob(0f, 0f, -0.108f, 0f, 0f, -0.142f, 0.032f, 9, be.mountKnobSpin * 0.3f, BLACK, STEEL);
-
-        if (mount == MountType.EQ_GOTO) {
-            // RA motor/electronics box bolted to the side of the RA housing.
-            d.box(-0.178f, -0.020f, -0.060f, -0.095f, 0.120f, 0.055f, DARK);
-            d.box(-0.183f, 0.000f, -0.030f, -0.176f, 0.095f, 0.025f, GRAY);
-            d.box(-0.187f, 0.080f, 0.000f, -0.179f, 0.090f, 0.012f, LED_GREEN);
-            d.cylY(-0.125f, 0.040f, -0.095f, -0.070f, 0.016f, 0.016f, 10, SILVER, true, true);
-        }
+        // Polar scope cover on the rear (-Y, opposite NCP) end (static part of RA housing).
+        // The indexing knob rotates with the RA assembly below.
 
         // ---- RA rotating assembly ----
         pose.pushPose();
@@ -322,6 +315,16 @@ public class TelescopeBlockEntityRenderer implements BlockEntityRenderer<Telesco
         // Rotating hub emerging from the static RA housing up to the Dec housing.
         d.cylY(0f, 0f, 0.100f, DEC_ORIGIN_Y + 0.072f, 0.080f, 0.074f, 26, WHITE_WARM, true, true);
         d.cylY(0f, 0f, 0.126f, 0.140f, 0.094f, 0.094f, 26, STEEL, true, true);
+
+        if (mount == MountType.EQ_GOTO) {
+            // RA motor/electronics box bolted to the side of the RA housing.
+            // Lives INSIDE the RA rotating frame so it turns with the mount and never collides
+            // with the tube / Dec assembly when the mount crosses the meridian.
+            d.box(-0.178f, -0.020f, -0.060f, -0.095f, 0.120f, 0.055f, DARK);
+            d.box(-0.183f, 0.000f, -0.030f, -0.176f, 0.095f, 0.025f, GRAY);
+            d.box(-0.187f, 0.080f, 0.000f, -0.179f, 0.090f, 0.012f, LED_GREEN);
+            d.cylY(-0.125f, 0.040f, -0.095f, -0.070f, 0.016f, 0.016f, 10, SILVER, true, true);
+        }
 
         // Origin at the intersection of the RA and Dec axes.
         pose.pushPose();
@@ -415,8 +418,8 @@ public class TelescopeBlockEntityRenderer implements BlockEntityRenderer<Telesco
         float ul = (float) Math.sqrt(ux * ux + uy * uy + uz * uz);
         ux /= ul; uy /= ul; uz /= ul;
         float vx = dy * uz - dz * uy, vy = dz * ux - dx * uz, vz = dx * uy - dy * ux;
-        // Two black locking knobs 90 degrees apart on the rim.
-        double baseA = 0.65 + be.mountKnobSpin * 0.05;
+        // Two black locking knobs fixed to the counterweight rim (no independent spin: counterweight does not auto-rotate).
+        double baseA = 0.65;
         for (int k = 0; k < 2; k++) {
             double a = baseA + k * Math.PI * 0.5;
             float rx = (float) (Math.cos(a) * ux + Math.sin(a) * vx);
@@ -433,6 +436,11 @@ public class TelescopeBlockEntityRenderer implements BlockEntityRenderer<Telesco
 
     // ================================================================== TUBE ASSEMBLY (pivot frame)
     private void renderTube(Draw d, BlockState state, TelescopeBlockEntity be, double tSec) {
+        TubeType tubeType = state.getValue(TelescopePartBlock.TUBE_TYPE);
+        if (tubeType == TubeType.REFLECTOR_110_900) {
+            renderReflectorTube(d, state, be, tSec);
+            return;
+        }
         boolean hasDiagonal = state.getValue(TelescopePartBlock.HAS_DIAGONAL);
         EyepieceType eye = state.getValue(TelescopePartBlock.EYEPIECE);
         float spin = be.focusKnobSpin;
@@ -546,7 +554,68 @@ public class TelescopeBlockEntityRenderer implements BlockEntityRenderer<Telesco
         }
     }
 
+    // ================================================================== REFLECTOR TUBE (Newtoniano 110/900 mm, f/8.2)
+    /**
+     * Tubo reflector abierto (Newtoniano): espejo primario en el fondo, espejo secundario al frente
+     * sostenido por araña de 4 púas, enfocador y ocular en el costado (+X), buscador en el costado opuesto (-X).
+     * El tubo mira hacia -Z (eje óptico). Coordenadas locales: X=derecha, Y=arriba, Z=hacia adelante del tubo.
+     */
+    private void renderReflectorTube(Draw d, BlockState state, TelescopeBlockEntity be, double tSec) {
+        EyepieceType eye = state.getValue(TelescopePartBlock.EYEPIECE);
+        float spin = be.focusKnobSpin;
 
+        // --- Tubo principal abierto (radio exterior 0.18, largo ~1.4 unidades, sin tapa frontal cerrada).
+        float tubeR = 0.18f;
+        float zFront = -0.65f;   // frente (espejo secundario)
+        float zBack = 0.75f;     // fondo (espejo primario)
+        d.cylZ(0f, 0f, zFront, zBack, tubeR, tubeR, 32, WHITE, false, false);
+        // Anillo del espejo secundario en el frente.
+        d.ringZ(0f, 0f, zFront - 0.035f, zFront + 0.020f, tubeR + 0.015f, tubeR - 0.005f, 32, BLACK);
+        // Celda trasera del espejo primario.
+        d.cylZ(0f, 0f, zBack - 0.050f, zBack + 0.040f, tubeR + 0.020f, tubeR, 32, DARK, true, true);
+
+        // --- Espejo primario en el fondo (z = +0.45): disco oscuro con celda de retención.
+        float zPrim = 0.45f;
+        d.cylZ(0f, 0f, zPrim - 0.045f, zPrim, tubeR * 0.95f, tubeR * 0.70f, 32, BLACK, true, false); // celda
+        d.cylZ(0f, 0f, zPrim, zPrim + 0.020f, tubeR * 0.88f, tubeR * 0.88f, 30, DARK, false, true);   // disco primario
+
+        // --- Espejo secundario pequeño (z = -0.40) + araña de 4 púas desde el anillo frontal.
+        float zSec = -0.40f;
+        float secR = 0.035f;
+        d.cylZ(0f, 0f, zSec - 0.015f, zSec + 0.015f, secR, secR, 16, SILVER, true, true); // espejo secundario
+        for (int k = 0; k < 4; k++) {
+            double a = Math.toRadians(45.0 + 90.0 * k);
+            float dx = (float) Math.cos(a), dz = (float) Math.sin(a);
+            float ax = dx * (tubeR - 0.012f), az = dz * (tubeR - 0.012f);
+            float bx = dx * secR * 0.55f, bz = dz * secR * 0.55f;
+            d.cyl(ax, az, zFront + 0.025f, bx, bz, zSec - 0.015f, 0.008f, 0.008f, 10, STEEL, true, true);
+        }
+
+        // --- Enfocador en el costado (+X): tubo corto hacia afuera con ocular lateral.
+        float focX = tubeR + 0.025f;
+        d.cylX(tubeR, focX + 0.055f, 0f, 0f, 0.036f, 0.036f, 18, BLACK, true, true);  // cuerpo del enfocador
+        d.cylX(focX + 0.055f, focX + 0.115f, 0f, 0f, 0.031f, 0.031f, 16, DARK, true, true); // drawtube
+        d.cylX(focX + 0.115f, focX + 0.130f, 0f, 0f, 0.027f, 0.027f, 14, SILVER, true, true);
+        // Ocular lateral (apunta hacia +X).
+        float oX = focX + 0.130f;
+        float oLen1 = 0.075f, oLen2 = 0.018f, oLen3 = 0.036f;
+        Mat oBand = eye == EyepieceType.MM8 ? BTN_ORANGE : GREEN;
+        d.cylX(oX, oX + oLen1, 0f, 0f, 0.042f, 0.042f, 20, BLACK, true, false);
+        d.cylX(oX + 0.020f, oX + 0.020f + oLen2, 0f, 0f, 0.0435f, 0.0435f, 20, oBand, true, true);
+        d.cylX(oX + oLen1, oX + oLen1 + 0.016f, 0f, 0f, 0.044f, 0.044f, 20, BRASS, true, true);
+        float oX2 = oX + oLen1 + 0.016f;
+        d.cylX(oX2, oX2 + oLen3, 0f, 0f, 0.046f, 0.056f, 20, RUBBER, true, false);
+        d.cylX(oX2 + oLen3, oX2 + oLen3 + 0.008f, 0f, 0f, 0.057f, 0.046f, 20, RUBBER, true, true);
+        d.cylX(oX2 + oLen3 - 0.006f, oX2 + oLen3 - 0.002f, 0f, 0f, 0.044f, 0.044f, 18, GLASS, true, false);
+        // Knob de enfoque.
+        d.knob(focX + 0.030f, -0.050f, 0f, focX + 0.070f, -0.050f, 0f, 0.030f, 10, spin, BLACK, STEEL);
+
+        // --- Buscador en el costado opuesto (-X), ligeramente arriba.
+        d.cylX(-tubeR, -tubeR - 0.42f, 0.10f, 0f, 0.024f, 0.024f, 16, BLACK, true, false); // buscador
+        d.cylX(-tubeR - 0.42f, -tubeR - 0.47f, 0.10f, 0f, 0.030f, 0.030f, 16, DARK, false, true);
+        d.cylX(-tubeR - 0.47f, -tubeR - 0.485f, 0.10f, 0f, 0.034f, 0.026f, 16, BLACK, true, true);
+        d.cylX(-tubeR - 0.47f, -tubeR - 0.488f, 0.10f, 0f, 0.026f, 0.026f, 14, GLASS, true, false);
+    }
 
     // ================================================================== HAND CONTROLLER (GoTo)
     private void renderHandController(Draw d, PoseStack pose, TelescopeBlockEntity be, double tSec) {

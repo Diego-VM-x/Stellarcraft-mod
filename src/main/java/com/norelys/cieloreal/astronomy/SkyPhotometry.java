@@ -105,6 +105,16 @@ public final class SkyPhotometry {
     public static double limitFromBrightness(double skyMagArcsec2) { return interp(SKY_MAG, LIMIT_MAG, skyMagArcsec2); }
 
     /**
+     * Limite magnitud ajustado por transmisión óptica y extinción atmosférica:
+     * m_lim_aj = baseLimit + 2.5*log10(transmission) - extinctionMag.
+     * Corrige el límite ideal de apertura por pérdidas en el tubo (espejos/diagonal/lentes)
+     * y por la extinción a la altitud del objeto (extMag = k * (airmass - 1)).
+     */
+    public static double adjustedLimit(double baseLimit, double transmission, double extinctionMag) {
+        return baseLimit + 2.5 * Math.log10(Math.max(1e-6, clamp(transmission, 0.0, 1.0))) - extinctionMag;
+    }
+
+    /**
      * Relative airmass using Kasten & Young (1989), clamped to 40 at/below the horizon.
      */
     public static double airmass(double altitudeDeg) {

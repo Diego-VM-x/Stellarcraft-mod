@@ -49,6 +49,10 @@ public class TelescopeBlockEntity extends BlockEntity {
     public float counterweightPos = 1.0f;
     /** Posición animada (0..1) del contrapeso deslizándose por la barra según la altura del tubo. Solo render. */
     public float counterweightAnim = 0.5f;
+    /** Estado del meridian flip: true cuando el tubo ha pasado al lado opuesto del meridiano (Ecuador invertido). */
+    public boolean meridianFlipped = false;
+    /** Hour angle límite del último target antes del flip, para detectar cruce de meridiano durante el slew. */
+    public float targetHaLimit = 0f;
     /** Animaciones mecánicas de render: giro de mandos, enfoque y estado suavizado de slew/seguimiento. */
     public float focusKnobSpin = 0f;
     public float mountKnobSpin = 0f;
@@ -84,6 +88,8 @@ public class TelescopeBlockEntity extends BlockEntity {
         this.targetPitchDeg = (float) Astro.clamp(altDeg, -12.0, 88.0);
         this.targetYawDeg = (float) Astro.norm360(azDeg);
         this.targetName = name == null ? "" : name;
+        this.meridianFlipped = false;
+        this.targetHaLimit = 0f;
         this.slewing = true;
         this.tracking = false;
         this.slewVelRaDegPerSec = 0.0;
@@ -105,6 +111,8 @@ public class TelescopeBlockEntity extends BlockEntity {
         this.targetBodyId = "";
         this.targetNaifId = -1;
         this.targetName = name == null ? "" : name;
+        this.meridianFlipped = false;
+        this.targetHaLimit = 0f;
         updateTargetFromCurrent();
         this.slewing = true;
         this.tracking = false;
@@ -120,6 +128,8 @@ public class TelescopeBlockEntity extends BlockEntity {
         this.targetBodyId = bodyId == null ? "" : bodyId;
         this.targetNaifId = naifId;
         this.targetName = name == null ? "" : name;
+        this.meridianFlipped = false;
+        this.targetHaLimit = 0f;
         updateTargetFromCurrent();
         this.slewing = true;
         this.tracking = false;
@@ -169,9 +179,34 @@ public class TelescopeBlockEntity extends BlockEntity {
     /** Computes the target physical axis angles {hourAngleDeg, decDeg} for the current snapshot and latitude. */
     public boolean computeTargetAxisDeg(SkySnapshot snap, double latRad, double[] outAxisDeg) {
         if (!computeTargetHorizontal(snap, SCRATCH_ALT_AZ)) return false;
+        // Topes mecánicos de altitud: si el target está fuera de [MIN_ALT, MAX_ALT], clamping y bandera.
+        double altDeg = Math.toDegrees(SCRATCH_ALT_AZ[0]);
+        double azDeg = Math.toDegrees(SCRATCH_ALT_AZ[1]);
+        double[] lim = MountKinematics.clampToLimits(altDeg, azDeg, latRad);
+        if (lim[MountKinematics.LIMIT_HIT] > 0.5) {
+            SCRATCH_ALT_AZ[0] = Math.toRadians(lim[MountKinematics.LIMIT_ALT]);
+            SCRATCH_ALT_AZ[1] = Math.toRadians(lim[MountKinematics.LIMIT_AZ]);
+        }
         double[] hd = MountKinematics.altAzToEq(SCRATCH_ALT_AZ[0], SCRATCH_ALT_AZ[1], latRad);
-        outAxisDeg[0] = MountKinematics.norm360(Math.toDegrees(hd[0]));
-        outAxisDeg[1] = Astro.clamp(Math.toDegrees(hd[1]), -89.9, 89.9);
+        double haDeg = MountKinematics.norm360(Math.toDegrees(hd[0]));
+        double decDeg = Astro.clamp(Math.toDegrees(hd[1]), -89.9, 89.9);
+
+        // Meridian flip: cuando el objetivo cruza el meridiano, girar RA 180° y reflejar Dec.
+        double haWrapped = MountKinematics.wrap180(haDeg);
+        if (!meridianFlipped && MountKinematics.needsMeridianFlip(haWrapped, decDeg, latRad)) {
+            double[] flipped = MountKinematics.meridianFlipAxis(haWrapped, decDeg);
+            haDeg = flipped[0];
+            decDeg = flipped[1];
+            meridianFlipped = true;
+            this.targetHaLimit = (float) haWrapped;
+        } else if (meridianFlipped) {
+            // Mantener el tubo del lado flippeado mientras se hace tracking del objetivo.
+            haDeg = MountKinematics.norm360(MountKinematics.wrap180(haDeg) + 180.0);
+            decDeg = Astro.clamp(-decDeg, -89.9, 89.9);
+        }
+
+        outAxisDeg[0] = haDeg;
+        outAxisDeg[1] = decDeg;
         return true;
     }
 
@@ -386,6 +421,7 @@ public class TelescopeBlockEntity extends BlockEntity {
         tag.putString("Target", targetName);
         tag.putFloat("CounterweightPos", counterweightPos);
         tag.putFloat("CounterweightAnim", counterweightAnim);
+        tag.putBoolean("MeridianFlipped", meridianFlipped);
     }
 
     @Override
@@ -408,6 +444,7 @@ public class TelescopeBlockEntity extends BlockEntity {
         targetName = tag.getString("Target");
         counterweightPos = tag.contains("CounterweightPos") ? tag.getFloat("CounterweightPos") : 1.0f;
         counterweightAnim = tag.contains("CounterweightAnim") ? tag.getFloat("CounterweightAnim") : 0.5f;
+        meridianFlipped = tag.contains("MeridianFlipped") && tag.getBoolean("MeridianFlipped");
         hasEqTarget = targetKind == TARGET_EQ;
         double lat = SkyState.get().site().latRad();
         if (tag.contains("RaAxis") && tag.contains("DecAxis")) {

@@ -29,5 +29,7 @@
   "key.categories.cieloreal": "Stellarcraft",
   "itemGroup.cieloreal.stellarcraft": "Stellarcraft",
   "item.cieloreal.counterweight": "Contrapeso de Montura",
-  "item.cieloreal.counterweight.tooltip": "Peso de equilibrio para montura Ecuatorial. Clic derecho sobre el telescopio para colocar en la barra de contrapeso; Shift+clic para retirar."
+  "item.cieloreal.counterweight.tooltip": "Peso de equilibrio para montura Ecuatorial. Clic derecho sobre el telescopio para colocar en la barra de contrapeso; Shift+clic para retirar.",
+  "item.cieloreal.telescope_tube_110_900": "Tubo Reflector 110/900 mm",
+  "item.cieloreal.telescope_tube_110_900.tooltip": "Tubo óptico reflector Newtoniano, apertura 110 mm, focal 900 mm (f/8,2)"
 }

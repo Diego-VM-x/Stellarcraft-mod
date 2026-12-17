@@ -29,5 +29,7 @@
   "key.categories.cieloreal": "Stellarcraft",
   "itemGroup.cieloreal.stellarcraft": "Stellarcraft",
   "item.cieloreal.counterweight": "Mount Counterweight",
-  "item.cieloreal.counterweight.tooltip": "Balance weight for Equatorial mount. Right-click on the telescope to place on the counterweight bar; Shift+click to remove."
+  "item.cieloreal.counterweight.tooltip": "Balance weight for Equatorial mount. Right-click on the telescope to place on the counterweight bar; Shift+click to remove.",
+  "item.cieloreal.telescope_tube_110_900": "110/900 mm Reflector Tube",
+  "item.cieloreal.telescope_tube_110_900.tooltip": "Newtonian reflector optical tube, 110 mm aperture, 900 mm focal length (f/8.2)"
 }

@@ -206,6 +206,7 @@ public class GotoTabletScreen extends Screen {
         st.eyepieceMm = eye == TelescopePartBlock.EyepieceType.MM8 ? 8.0 : 20.0;
         st.hasDiagonal = bs.getValue(TelescopePartBlock.HAS_DIAGONAL);
         st.telescopeMountName = "Ecuatorial GoTo";
+        st.telescopeOpticalType = "refractor"; // tubo 70/600 mm instalado
         st.activeTelescopePos = telescopePos;
         st.liveTelescopeAzDeg = (float) tubeAzDeg;
         st.liveTelescopeAltDeg = (float) tubeAltDeg;

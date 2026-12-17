@@ -48,7 +48,7 @@ import org.jetbrains.annotations.Nullable;
  * right-click with empty hand to look through the eyepiece; Shift+right-click to detach.
  */
 public class TelescopePartBlock extends HorizontalDirectionalBlock implements EntityBlock {
-    public enum Part { BASE, TRIPOD, TUBE }
+    public enum Part { BASE, TRIPOD, TUBE, TUBE_110_900_REFLECTOR }
     public enum MountType implements StringRepresentable {
         NONE("none"), ALTAZ("altaz"), EQ("eq"), EQ_GOTO("eq_goto");
         private final String name;
@@ -62,11 +62,19 @@ public class TelescopePartBlock extends HorizontalDirectionalBlock implements En
         @Override public String getSerializedName() { return name; }
     }
 
+    public enum TubeType implements StringRepresentable {
+        NONE("none"), REFRACTOR_70_600("refractor_70_600"), REFLECTOR_110_900("reflector_110_900");
+        private final String name;
+        TubeType(String n) { this.name = n; }
+        @Override public String getSerializedName() { return name; }
+    }
+
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final EnumProperty<MountType> MOUNT = EnumProperty.create("mount", MountType.class);
     public static final BooleanProperty HAS_TUBE = BooleanProperty.create("tube");
     public static final BooleanProperty HAS_DIAGONAL = BooleanProperty.create("diagonal");
     public static final EnumProperty<EyepieceType> EYEPIECE = EnumProperty.create("eyepiece", EyepieceType.class);
+    public static final EnumProperty<TubeType> TUBE_TYPE = EnumProperty.create("tube_type", TubeType.class);
 
     private static final VoxelShape SHAPE_BASE = Shapes.or(Block.box(1, 0, 1, 15, 16, 15));
     private static final VoxelShape SHAPE_TOP = Shapes.or(Block.box(2, 0, 2, 14, 15, 14));
@@ -80,6 +88,7 @@ public class TelescopePartBlock extends HorizontalDirectionalBlock implements En
                 .setValue(FACING, Direction.NORTH)
                 .setValue(MOUNT, MountType.NONE)
                 .setValue(HAS_TUBE, false)
+                .setValue(TUBE_TYPE, TubeType.NONE)
                 .setValue(HAS_DIAGONAL, false)
                 .setValue(EYEPIECE, EyepieceType.NONE));
     }
@@ -88,7 +97,7 @@ public class TelescopePartBlock extends HorizontalDirectionalBlock implements En
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, MOUNT, HAS_TUBE, HAS_DIAGONAL, EYEPIECE);
+        builder.add(FACING, MOUNT, HAS_TUBE, TUBE_TYPE, HAS_DIAGONAL, EYEPIECE);
     }
 
     @Override
@@ -180,6 +189,20 @@ public class TelescopePartBlock extends HorizontalDirectionalBlock implements En
                         if (!player.isCreative()) held.shrink(1);
                         player.displayClientMessage(Component.literal("Tubo 70/600 mm acoplado. Coloca la Diagonal 90°."), true);
                     }
+                    case TUBE_110_900_REFLECTOR -> {
+                        if (curMount == MountType.NONE) {
+                            player.displayClientMessage(Component.literal("Primero instala una montura en el trípode."), true);
+                            return InteractionResult.CONSUME;
+                        }
+                        if (hasTube) {
+                            player.displayClientMessage(Component.literal("Ya hay un tubo instalado (Shift+clic para retirar)."), true);
+                            return InteractionResult.CONSUME;
+                        }
+                        level.setBlock(top, topState.setValue(HAS_TUBE, true).setValue(TUBE_TYPE, TubeType.REFLECTOR_110_900), Block.UPDATE_ALL);
+                        level.playSound(null, top, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundSource.BLOCKS, 0.7f, 1.2f);
+                        if (!player.isCreative()) held.shrink(1);
+                        player.displayClientMessage(Component.literal("Tubo Reflector 110/900 mm acoplado. Apertura 110 mm, focal 900 mm."), true);
+                    }
                     case DIAGONAL -> {
                         if (!hasTube) {
                             player.displayClientMessage(Component.literal("Primero acopla el Tubo Refractor 70/600 mm."), true);
@@ -234,9 +257,12 @@ public class TelescopePartBlock extends HorizontalDirectionalBlock implements En
                     giveBack(player, CieloRealMod.STAR_DIAGONAL.getDefaultInstance());
                     player.displayClientMessage(Component.literal("Diagonal 90° retirada."), true);
                 } else if (topState.getValue(HAS_TUBE)) {
-                    level.setBlock(top, topState.setValue(HAS_TUBE, false), Block.UPDATE_ALL);
-                    giveBack(player, CieloRealMod.TELESCOPE_TUBE_ITEM.getDefaultInstance());
-                    player.displayClientMessage(Component.literal("Tubo 70/600 mm retirado."), true);
+                    level.setBlock(top, topState.setValue(HAS_TUBE, false).setValue(TUBE_TYPE, TubeType.NONE), Block.UPDATE_ALL);
+                    ItemStack tubeBack = topState.getValue(TUBE_TYPE) == TubeType.REFLECTOR_110_900
+                            ? CieloRealMod.TELESCOPE_TUBE_110_900_REFLECTOR_ITEM.getDefaultInstance()
+                            : CieloRealMod.TELESCOPE_TUBE_ITEM.getDefaultInstance();
+                    giveBack(player, tubeBack);
+                    player.displayClientMessage(Component.literal("Tubo retirado."), true);
                 } else if (topState.getValue(MOUNT) != MountType.NONE) {
                     MountType m = topState.getValue(MOUNT);
                     level.setBlock(top, topState.setValue(MOUNT, MountType.NONE), Block.UPDATE_ALL);
@@ -315,7 +341,12 @@ public class TelescopePartBlock extends HorizontalDirectionalBlock implements En
                     if (m == MountType.EQ) popResource(level, top, CieloRealMod.MOUNT_EQ.getDefaultInstance());
                     else if (m == MountType.EQ_GOTO) popResource(level, top, CieloRealMod.MOUNT_EQ_GOTO.getDefaultInstance());
                     else if (m == MountType.ALTAZ) popResource(level, top, CieloRealMod.MOUNT_ALTAZ.getDefaultInstance());
-                    if (topState.getValue(HAS_TUBE)) popResource(level, top, CieloRealMod.TELESCOPE_TUBE_ITEM.getDefaultInstance());
+                    if (topState.getValue(HAS_TUBE)) {
+                        ItemStack tubeBack = topState.getValue(TUBE_TYPE) == TubeType.REFLECTOR_110_900
+                                ? CieloRealMod.TELESCOPE_TUBE_110_900_REFLECTOR_ITEM.getDefaultInstance()
+                                : CieloRealMod.TELESCOPE_TUBE_ITEM.getDefaultInstance();
+                        popResource(level, top, tubeBack);
+                    }
                     if (topState.getValue(HAS_DIAGONAL)) popResource(level, top, CieloRealMod.STAR_DIAGONAL.getDefaultInstance());
                     EyepieceType e = topState.getValue(EYEPIECE);
                     if (e == EyepieceType.MM8) popResource(level, top, CieloRealMod.EYEPIECE_8MM.getDefaultInstance());

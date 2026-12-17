@@ -51,6 +51,7 @@ public class CieloRealMod implements ModInitializer {
     public static final Item MOUNT_EQ = new TelescopePieceItem(TelescopePieceItem.Kind.MOUNT_EQ, new Item.Properties().stacksTo(1));
     public static final Item MOUNT_EQ_GOTO = new TelescopePieceItem(TelescopePieceItem.Kind.MOUNT_EQ_GOTO, new Item.Properties().stacksTo(1));
     public static final Item TELESCOPE_TUBE_ITEM = new TelescopePieceItem(TelescopePieceItem.Kind.TUBE_70_600, new Item.Properties().stacksTo(1));
+    public static final Item TELESCOPE_TUBE_110_900_REFLECTOR_ITEM = new TelescopePieceItem(TelescopePieceItem.Kind.TUBE_110_900_REFLECTOR, new Item.Properties().stacksTo(1));
     public static final Item STAR_DIAGONAL = new TelescopePieceItem(TelescopePieceItem.Kind.DIAGONAL, new Item.Properties().stacksTo(1));
     public static final Item EYEPIECE_20MM = new TelescopePieceItem(TelescopePieceItem.Kind.EYEPIECE_20, new Item.Properties().stacksTo(1));
     public static final Item EYEPIECE_8MM = new TelescopePieceItem(TelescopePieceItem.Kind.EYEPIECE_8, new Item.Properties().stacksTo(1));
@@ -68,6 +69,7 @@ public class CieloRealMod implements ModInitializer {
                 entries.accept(MOUNT_EQ);
                 entries.accept(MOUNT_EQ_GOTO);
                 entries.accept(TELESCOPE_TUBE_ITEM);
+                entries.accept(TELESCOPE_TUBE_110_900_REFLECTOR_ITEM);
                 entries.accept(STAR_DIAGONAL);
                 entries.accept(EYEPIECE_20MM);
                 entries.accept(EYEPIECE_8MM);
@@ -90,6 +92,7 @@ public class CieloRealMod implements ModInitializer {
         Registry.register(BuiltInRegistries.ITEM, id("mount_eq"), MOUNT_EQ);
         Registry.register(BuiltInRegistries.ITEM, id("mount_eq_goto"), MOUNT_EQ_GOTO);
         Registry.register(BuiltInRegistries.ITEM, id("telescope_tube_70_600"), TELESCOPE_TUBE_ITEM);
+        Registry.register(BuiltInRegistries.ITEM, id("telescope_tube_110_900"), TELESCOPE_TUBE_110_900_REFLECTOR_ITEM);
         Registry.register(BuiltInRegistries.ITEM, id("star_diagonal"), STAR_DIAGONAL);
         Registry.register(BuiltInRegistries.ITEM, id("eyepiece_20mm"), EYEPIECE_20MM);
         Registry.register(BuiltInRegistries.ITEM, id("eyepiece_8mm"), EYEPIECE_8MM);

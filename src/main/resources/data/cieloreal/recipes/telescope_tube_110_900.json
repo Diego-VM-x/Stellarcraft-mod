@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":[" G ","I I"," S "],"key":{"G":{"item":"minecraft:glass_pane"},"S":{"item":"minecraft:spyglass"},"I":{"item":"minecraft:iron_ingot"}},"result":{"item":"cieloreal:telescope_tube_110_900","count":1}}

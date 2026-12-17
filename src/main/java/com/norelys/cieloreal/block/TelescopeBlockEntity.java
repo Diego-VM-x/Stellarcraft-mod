@@ -3,6 +3,7 @@ package com.norelys.cieloreal.block;
 import com.norelys.cieloreal.CieloRealMod;
 import com.norelys.cieloreal.SkyState;
 import com.norelys.cieloreal.astronomy.Astro;
+import com.norelys.cieloreal.astronomy.MountKinematics;
 import com.norelys.cieloreal.astronomy.SkyCache;
 import com.norelys.cieloreal.astronomy.SkySnapshot;
 import com.norelys.cieloreal.astronomy.SolarBody;
@@ -13,16 +14,24 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Stores live orientation (yaw/pitch) and Celestron-style GoTo motorized slewing/tracking state
- * for an assembled refractor telescope. Targets can be fixed J2000 directions (stars/DSOs/coordinates,
- * with proper motion) or solar-system bodies (Moon, Sun, planets) resolved every frame from the current
- * sky snapshot so the GoTo mount compensates Earth's rotation and orbital motion.
+ * Stores the physical RA (hour-angle) and Declination motor axes of the equatorial mount together with the
+ * Celestron-style GoTo slew/tracking state. Targets can be fixed J2000 directions (stars/DSOs/coordinates,
+ * with proper motion) or solar-system bodies (Moon, Sun, planets) resolved every tick from the sky snapshot.
+ * <p>
+ * The 3D renderer consumes {@link #raAxisDeg} and {@link #decAxisDeg} directly; {@link #yawDeg} and
+ * {@link #pitchDeg} are kept derived from them for the HUD, tablet and legacy code.
  */
 public class TelescopeBlockEntity extends BlockEntity {
     public static final int TARGET_NONE = 0, TARGET_EQ = 1, TARGET_BODY = 2;
 
-    public float yawDeg = 0f;       // 0 = North, 90 = East, 180 = South, 270 = West
-    public float pitchDeg = 35f;    // elevation above horizon (-12..88)
+    /** Physical RA motor axis: hour angle of the optical tube in degrees (continuous, wrapped 0..360). */
+    public float raAxisDeg = 0f;
+    /** Physical Dec motor axis: declination of the optical tube in degrees (-90..+90). */
+    public float decAxisDeg = 35f;
+
+    /** Derived horizontal direction (legacy/HUD/camera). 0 = North, 90 = East, 180 = South, 270 = West. */
+    public float yawDeg = 0f;
+    public float pitchDeg = 35f;
     public float targetYawDeg = 0f;
     public float targetPitchDeg = 35f;
     public boolean slewing = false;
@@ -37,7 +46,7 @@ public class TelescopeBlockEntity extends BlockEntity {
     public double targetPmX = 0.0, targetPmY = 0.0, targetPmZ = 0.0;
     public String targetName = "";
     /** Posición del contrapeso en la barra (0.0 = arriba cerca de la montura, 1.0 = abajo al final de la barra). */
-    public float counterweightPos = 0.0f;
+    public float counterweightPos = 1.0f;
     /** Posición animada (0..1) del contrapeso deslizándose por la barra según la altura del tubo. Solo render. */
     public float counterweightAnim = 0.5f;
     /** Animaciones mecánicas de render: giro de mandos, enfoque y estado suavizado de slew/seguimiento. */
@@ -45,10 +54,22 @@ public class TelescopeBlockEntity extends BlockEntity {
     public float mountKnobSpin = 0f;
     public float slewAnim = 0f;
     public float trackingAnim = 0f;
-    private float prevYawAnim = Float.NaN, prevPitchAnim = Float.NaN;
+
+    /** Transient motor velocities for the acceleration-limited slew ramp (deg/s). */
+    public double slewVelRaDegPerSec = 0.0;
+    public double slewVelDecDegPerSec = 0.0;
+    private float prevRaAnim = Float.NaN, prevDecAnim = Float.NaN, prevYawAnim = Float.NaN, prevPitchAnim = Float.NaN;
+    private double[] scratchTargetAxis = new double[2];
+    private double[] scratchVel = new double[1];
 
     public TelescopeBlockEntity(BlockPos pos, BlockState state) {
         super(CieloRealMod.TELESCOPE_BE, pos, state);
+        // Initialise axes to the historical default pointing (alt 35 deg, az 0 deg) for the current latitude.
+        double lat = SkyState.get().site().latRad();
+        double[] hd = MountKinematics.altAzToEq(Math.toRadians(35.0), 0.0, lat);
+        raAxisDeg = (float) MountKinematics.norm360(Math.toDegrees(hd[0]));
+        decAxisDeg = (float) Astro.clamp(Math.toDegrees(hd[1]), -89.9, 89.9);
+        syncDerivedAngles(lat);
     }
 
     public boolean hasTarget() { return targetKind != TARGET_NONE; }
@@ -65,6 +86,8 @@ public class TelescopeBlockEntity extends BlockEntity {
         this.targetName = name == null ? "" : name;
         this.slewing = true;
         this.tracking = false;
+        this.slewVelRaDegPerSec = 0.0;
+        this.slewVelDecDegPerSec = 0.0;
         setChanged();
     }
 
@@ -85,10 +108,12 @@ public class TelescopeBlockEntity extends BlockEntity {
         updateTargetFromCurrent();
         this.slewing = true;
         this.tracking = false;
+        this.slewVelRaDegPerSec = 0.0;
+        this.slewVelDecDegPerSec = 0.0;
         setChanged();
     }
 
-    /** Solar-system body target (Moon, Sun, planets); position is re-evaluated every frame from the ephemeris. */
+    /** Solar-system body target (Moon, Sun, planets); position is re-evaluated every tick from the ephemeris. */
     public void slewToBody(String bodyId, int naifId, String name) {
         this.targetKind = TARGET_BODY;
         this.hasEqTarget = false;
@@ -98,6 +123,8 @@ public class TelescopeBlockEntity extends BlockEntity {
         updateTargetFromCurrent();
         this.slewing = true;
         this.tracking = false;
+        this.slewVelRaDegPerSec = 0.0;
+        this.slewVelDecDegPerSec = 0.0;
         setChanged();
     }
 
@@ -139,6 +166,15 @@ public class TelescopeBlockEntity extends BlockEntity {
         return true;
     }
 
+    /** Computes the target physical axis angles {hourAngleDeg, decDeg} for the current snapshot and latitude. */
+    public boolean computeTargetAxisDeg(SkySnapshot snap, double latRad, double[] outAxisDeg) {
+        if (!computeTargetHorizontal(snap, SCRATCH_ALT_AZ)) return false;
+        double[] hd = MountKinematics.altAzToEq(SCRATCH_ALT_AZ[0], SCRATCH_ALT_AZ[1], latRad);
+        outAxisDeg[0] = MountKinematics.norm360(Math.toDegrees(hd[0]));
+        outAxisDeg[1] = Astro.clamp(Math.toDegrees(hd[1]), -89.9, 89.9);
+        return true;
+    }
+
     public void updateTargetFrom(SkySnapshot snap) {
         if (targetKind == TARGET_NONE) return;
         if (!computeTargetHorizontal(snap, SCRATCH_ALT_AZ)) return;
@@ -147,9 +183,15 @@ public class TelescopeBlockEntity extends BlockEntity {
     }
     private static final double[] SCRATCH_ALT_AZ = new double[2];
 
-    /** Slides the visual counterweight along the bar opposite to the tube altitude. */
+    /** Recomputes legacy yaw/pitch from the physical axes and the observer's latitude. */
+    public void syncDerivedAngles(double latRad) {
+        double[] aa = MountKinematics.eqToAltAz(Math.toRadians(raAxisDeg), Math.toRadians(decAxisDeg), latRad);
+        pitchDeg = (float) Math.toDegrees(aa[0]);
+        yawDeg = (float) Math.toDegrees(aa[1]);
+    }
+
+    /** Slides the visual counterweight along the Dec bar opposite to the tube. */
     public void animateCounterweight() {
-        // Tube pointing up -> counterweight slides toward the outer (lower) end of the bar.
         float t = Math.max(0f, Math.min(1f, (pitchDeg + 12f) / 100f));
         float target = 0.12f + 0.78f * t;
         counterweightAnim += (target - counterweightAnim) * 0.18f;
@@ -159,11 +201,15 @@ public class TelescopeBlockEntity extends BlockEntity {
 
     /** Advances mechanical render animations: knob rotation driven by real mount motion, slew and tracking. */
     public void animateMechanisms() {
+        float dRa = Float.isNaN(prevRaAnim) ? 0f : Math.abs(wrapDeg180(raAxisDeg - prevRaAnim));
+        float dDec = Float.isNaN(prevDecAnim) ? 0f : Math.abs(decAxisDeg - prevDecAnim);
+        prevRaAnim = raAxisDeg;
+        prevDecAnim = decAxisDeg;
         float dYaw = Float.isNaN(prevYawAnim) ? 0f : Math.abs(wrapDeg180(yawDeg - prevYawAnim));
         float dPitch = Float.isNaN(prevPitchAnim) ? 0f : Math.abs(pitchDeg - prevPitchAnim);
         prevYawAnim = yawDeg;
         prevPitchAnim = pitchDeg;
-        float motion = Math.min(1f, (dYaw + dPitch) / 1.2f);
+        float motion = Math.min(1f, (dRa + dDec + dYaw + dPitch) / 2.0f);
         slewAnim += ((slewing ? 1f : 0f) - slewAnim) * 0.16f;
         trackingAnim += ((tracking ? 1f : 0f) - trackingAnim) * 0.08f;
         mountKnobSpin += 0.005f + motion * 0.85f + slewAnim * 0.22f;
@@ -172,56 +218,142 @@ public class TelescopeBlockEntity extends BlockEntity {
         if (focusKnobSpin > 402.1f) focusKnobSpin %= 6.2831855f;
     }
 
+    private static final double TICK_DT = 0.05;
+
+    /** Moves the slewing axes toward their target and returns true when both have settled exactly on target. */
+    private boolean stepSlew(double targetRaDeg, double targetDecDeg) {
+        double errRa = MountKinematics.wrap180(targetRaDeg - raAxisDeg);
+        double errDec = targetDecDeg - decAxisDeg;
+        raAxisDeg = (float) MountKinematics.norm360(MountKinematics.stepSlewAxis(raAxisDeg, errRa, slewVelRaDegPerSec, TICK_DT, scratchVel));
+        slewVelRaDegPerSec = scratchVel[0];
+        decAxisDeg = (float) Astro.clamp(MountKinematics.stepSlewAxis(decAxisDeg, errDec, slewVelDecDegPerSec, TICK_DT, scratchVel), -89.9, 89.9);
+        slewVelDecDegPerSec = scratchVel[0];
+        double leftRa = Math.abs(MountKinematics.wrap180(targetRaDeg - raAxisDeg));
+        double leftDec = Math.abs(targetDecDeg - decAxisDeg);
+        if (leftRa <= MountKinematics.SETTLE_DEG && leftDec <= MountKinematics.SETTLE_DEG) {
+            raAxisDeg = (float) MountKinematics.norm360(targetRaDeg);
+            decAxisDeg = (float) targetDecDeg;
+            slewVelRaDegPerSec = 0.0;
+            slewVelDecDegPerSec = 0.0;
+            return true;
+        }
+        return false;
+    }
+
+    private void stepTrack(double targetRaDeg, double targetDecDeg) {
+        double errRa = MountKinematics.wrap180(targetRaDeg - raAxisDeg);
+        double errDec = targetDecDeg - decAxisDeg;
+        raAxisDeg = (float) MountKinematics.norm360(MountKinematics.stepTrackAxis(raAxisDeg, errRa, TICK_DT, MountKinematics.TRACK_MAX_RATE_DEG_PER_SEC));
+        decAxisDeg = (float) Astro.clamp(MountKinematics.stepTrackAxis(decAxisDeg, errDec, TICK_DT, MountKinematics.TRACK_MAX_RATE_DEG_PER_SEC), -89.9, 89.9);
+        if (Math.abs(MountKinematics.wrap180(targetRaDeg - raAxisDeg)) <= MountKinematics.SETTLE_DEG
+                && Math.abs(targetDecDeg - decAxisDeg) <= MountKinematics.SETTLE_DEG) {
+            raAxisDeg = (float) MountKinematics.norm360(targetRaDeg);
+            decAxisDeg = (float) targetDecDeg;
+        }
+    }
+
     public static void tick(Level level, BlockPos pos, BlockState state, TelescopeBlockEntity be) {
         if (!level.isClientSide) return;
         SkyState st = SkyState.get();
+        double lat = st.site().latRad();
         boolean observing = st.telescopeActive && pos.equals(st.activeTelescopePos);
+        boolean isPart = state.getBlock() instanceof TelescopePartBlock;
+        TelescopePartBlock.MountType mountType = isPart ? state.getValue(TelescopePartBlock.MOUNT) : TelescopePartBlock.MountType.NONE;
+        boolean equatorial = mountType == TelescopePartBlock.MountType.EQ || mountType == TelescopePartBlock.MountType.EQ_GOTO;
+        boolean gotoMount = mountType == TelescopePartBlock.MountType.EQ_GOTO;
+
         if (observing) {
-            boolean gotoMount = state.getBlock() instanceof TelescopePartBlock tp && state.getValue(TelescopePartBlock.MOUNT) == TelescopePartBlock.MountType.EQ_GOTO;
-            if (st.telescopeTrackingLock && gotoMount && be.hasTrackableTarget()) {
-                // Locked tracking: the mount compensates Earth rotation. Actual per-frame centering happens in
-                // SkyHooks/MouseHandler with the exact render snapshot; here we keep motor state coherent at tick rate.
+            boolean lock = st.telescopeTrackingLock && gotoMount && be.hasTrackableTarget();
+            if (lock) {
                 SkySnapshot snap = SkyCache.snapshot(st.instant(), st.site());
                 be.updateTargetFrom(snap);
-                be.slewing = false;
-                be.tracking = true;
-                be.yawDeg = be.targetYawDeg;
-                be.pitchDeg = be.targetPitchDeg;
+                if (be.computeTargetAxisDeg(snap, lat, be.scratchTargetAxis)) {
+                    double targetRa = be.scratchTargetAxis[0], targetDec = be.scratchTargetAxis[1];
+                    if (!be.slewing && !be.tracking) {
+                        double off = Math.max(Math.abs(MountKinematics.wrap180(targetRa - be.raAxisDeg)),
+                                Math.abs(targetDec - be.decAxisDeg));
+                        if (off > 0.25) {
+                            be.slewing = true;
+                            be.slewVelRaDegPerSec = 0.0;
+                            be.slewVelDecDegPerSec = 0.0;
+                        } else {
+                            be.tracking = true;
+                        }
+                    }
+                    if (be.slewing) {
+                        if (be.stepSlew(targetRa, targetDec)) {
+                            be.slewing = false;
+                            be.tracking = true;
+                        }
+                    } else {
+                        be.tracking = true;
+                        be.stepTrack(targetRa, targetDec);
+                    }
+                } else {
+                    be.tracking = false;
+                }
+                be.slewVelRaDegPerSec = be.slewing ? be.slewVelRaDegPerSec : 0.0;
+                be.slewVelDecDegPerSec = be.slewing ? be.slewVelDecDegPerSec : 0.0;
+                if (!be.slewing) {
+                    // Keep exact zero velocities while tracking; corrections are bounded by stepTrack.
+                    be.slewVelRaDegPerSec = 0.0;
+                    be.slewVelDecDegPerSec = 0.0;
+                }
+                be.syncDerivedAngles(lat);
             } else {
+                // Manual mode: clutch released, the mount follows the player's look direction.
                 be.slewing = false;
                 be.tracking = false;
-                be.yawDeg = st.liveTelescopeAzDeg;
-                be.pitchDeg = st.liveTelescopeAltDeg;
-                be.targetYawDeg = be.yawDeg;
-                be.targetPitchDeg = be.pitchDeg;
+                be.slewVelRaDegPerSec = 0.0;
+                be.slewVelDecDegPerSec = 0.0;
+                double alt = Math.toRadians(st.liveTelescopeAltDeg);
+                double az = Math.toRadians(st.liveTelescopeAzDeg);
+                double[] hd = MountKinematics.altAzToEq(alt, az, lat);
+                be.raAxisDeg = (float) MountKinematics.norm360(Math.toDegrees(hd[0]));
+                be.decAxisDeg = (float) Astro.clamp(Math.toDegrees(hd[1]), -89.9, 89.9);
+                if (equatorial) {
+                    be.syncDerivedAngles(lat);
+                } else {
+                    be.yawDeg = st.liveTelescopeAzDeg;
+                    be.pitchDeg = st.liveTelescopeAltDeg;
+                    be.targetYawDeg = be.yawDeg;
+                    be.targetPitchDeg = be.pitchDeg;
+                }
             }
             be.animateCounterweight();
             be.animateMechanisms();
             return;
         }
+
+        // Not observing: GoTo slews and sidereal tracking keep running in the background.
         if (be.hasTrackableTarget() && (be.slewing || be.tracking)) {
-            be.updateTargetFrom(SkyCache.snapshot(st.instant(), st.site()));
-        }
-        if (be.slewing) {
-            float dYaw = wrapDeg180(be.targetYawDeg - be.yawDeg);
-            float dPitch = be.targetPitchDeg - be.pitchDeg;
-            // El contrapeso equilibra el tubo: más contrapeso = slew más suave y estable (menos tirones).
-            // counterweightPos: 0.0 (sin contrapeso) .. 1.0 (máximo contrapeso en el extremo de la barra).
-            float balance = 1.0f + be.counterweightPos; // 1.0 .. 2.0
-            float maxStep = 2.4f * balance; // slew más suave con contrapeso
-            if (Math.abs(dYaw) <= maxStep && Math.abs(dPitch) <= maxStep) {
-                be.yawDeg = be.targetYawDeg;
-                be.pitchDeg = be.targetPitchDeg;
-                be.slewing = false;
-                be.tracking = be.hasTrackableTarget();
-            } else {
-                be.yawDeg = (float) Astro.norm360(be.yawDeg + Astro.clamp(dYaw, -maxStep, maxStep));
-                be.pitchDeg += (float) Astro.clamp(dPitch, -maxStep, maxStep);
+            SkySnapshot snap = SkyCache.snapshot(st.instant(), st.site());
+            be.updateTargetFrom(snap);
+            if (be.computeTargetAxisDeg(snap, lat, be.scratchTargetAxis)) {
+                double targetRa = be.scratchTargetAxis[0], targetDec = be.scratchTargetAxis[1];
+                if (be.slewing) {
+                    if (be.stepSlew(targetRa, targetDec)) {
+                        be.slewing = false;
+                        be.tracking = be.hasTrackableTarget();
+                    }
+                } else if (be.tracking) {
+                    be.stepTrack(targetRa, targetDec);
+                    be.slewVelRaDegPerSec = 0.0;
+                    be.slewVelDecDegPerSec = 0.0;
+                }
             }
-        } else if (be.tracking && be.hasTrackableTarget()) {
-            be.yawDeg = be.targetYawDeg;
-            be.pitchDeg = be.targetPitchDeg;
+        } else if (be.slewing && be.targetKind == TARGET_NONE) {
+            SkySnapshot snap = SkyCache.snapshot(st.instant(), st.site());
+            double[] hd = MountKinematics.altAzToEq(Math.toRadians(be.targetPitchDeg), Math.toRadians(be.targetYawDeg), lat);
+            double targetRa = MountKinematics.norm360(Math.toDegrees(hd[0]));
+            double targetDec = Astro.clamp(Math.toDegrees(hd[1]), -89.9, 89.9);
+            if (be.stepSlew(targetRa, targetDec)) {
+                be.slewing = false;
+                be.tracking = false;
+            }
         }
+        if (!be.hasTrackableTarget() && !be.slewing) be.tracking = false;
+        if (equatorial) be.syncDerivedAngles(lat);
         be.animateCounterweight();
         be.animateMechanisms();
     }
@@ -236,6 +368,8 @@ public class TelescopeBlockEntity extends BlockEntity {
     @Override
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
+        tag.putFloat("RaAxis", raAxisDeg);
+        tag.putFloat("DecAxis", decAxisDeg);
         tag.putFloat("Yaw", yawDeg);
         tag.putFloat("Pitch", pitchDeg);
         tag.putFloat("TYaw", targetYawDeg);
@@ -272,8 +406,21 @@ public class TelescopeBlockEntity extends BlockEntity {
         targetNaifId = tag.contains("TNaif") ? tag.getInt("TNaif") : -1;
         targetPmX = tag.getDouble("PmX"); targetPmY = tag.getDouble("PmY"); targetPmZ = tag.getDouble("PmZ");
         targetName = tag.getString("Target");
-        counterweightPos = tag.contains("CounterweightPos") ? tag.getFloat("CounterweightPos") : 0.0f;
+        counterweightPos = tag.contains("CounterweightPos") ? tag.getFloat("CounterweightPos") : 1.0f;
         counterweightAnim = tag.contains("CounterweightAnim") ? tag.getFloat("CounterweightAnim") : 0.5f;
         hasEqTarget = targetKind == TARGET_EQ;
+        double lat = SkyState.get().site().latRad();
+        if (tag.contains("RaAxis") && tag.contains("DecAxis")) {
+            raAxisDeg = tag.getFloat("RaAxis");
+            decAxisDeg = tag.getFloat("DecAxis");
+            syncDerivedAngles(lat);
+        } else {
+            // Older saves only stored yaw/pitch: derive the physical axes for the current latitude.
+            double[] hd = MountKinematics.altAzToEq(Math.toRadians(pitchDeg), Math.toRadians(yawDeg), lat);
+            raAxisDeg = (float) MountKinematics.norm360(Math.toDegrees(hd[0]));
+            decAxisDeg = (float) Astro.clamp(Math.toDegrees(hd[1]), -89.9, 89.9);
+        }
+        slewVelRaDegPerSec = 0.0;
+        slewVelDecDegPerSec = 0.0;
     }
 }

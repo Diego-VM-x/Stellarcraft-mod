@@ -107,9 +107,7 @@ public final class SkyHooks {
         worldLightSynced = true;
         opt.worldLightLevel = wll;
         SkyGL.get().render(snap, proj, opt);
-        if (pose != null) {
-            com.norelys.cieloreal.stellarium.CelestialSkyRenderer.get().renderAfterSky(pose, camera, snap);
-        }
+        // SkyGL is the single source of truth for the sky (dome, stars, DSO cutouts, bodies, Milky Way).
         activeSky = !SkyGL.get().failed();
         return true;
     }

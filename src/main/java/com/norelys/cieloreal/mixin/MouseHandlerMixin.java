@@ -1,6 +1,9 @@
 package com.norelys.cieloreal.mixin;
 
 import com.norelys.cieloreal.SkyState;
+import com.norelys.cieloreal.astronomy.Astro;
+import com.norelys.cieloreal.block.TelescopeBlockEntity;
+import com.norelys.cieloreal.client.TelescopeControl;
 import com.norelys.cieloreal.stellarium.AstronomyZoomController;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.MouseHandler;
@@ -44,6 +47,24 @@ public class MouseHandlerMixin {
         }
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
+
+        // While the GoTo mount is locked on a target, the eyepiece view follows the real RA/Dec axes:
+        // ignore free mouse look and align the camera to the physical optical tube every tick.
+        if (st.telescopeTrackingLock) {
+            TelescopeBlockEntity be = TelescopeControl.activeTelescope(mc, st);
+            if (be != null && be.hasTrackableTarget() && TelescopeControl.isGotoMount(mc, st)) {
+                double[] aa = TelescopeControl.mountAzAltRad(be, st.site().latRad());
+                double altDeg = Math.toDegrees(aa[0]);
+                double azDeg = Astro.norm360(Math.toDegrees(aa[1]));
+                mc.player.setYRot(TelescopeBlockEntity.wrapDeg180((float) azDeg - 180.0f));
+                mc.player.setXRot(-(float) Astro.clamp(altDeg, -89.0, 89.0));
+                this.accumulatedDX = 0.0;
+                this.accumulatedDY = 0.0;
+                st.telescopeLimitHit = false;
+                ci.cancel();
+                return;
+            }
+        }
 
         double now = net.minecraft.Util.getMillis() / 1000.0;
         double dt = stellarcraft$lastTime <= 0.0 ? 0.016 : Math.min(0.1, Math.max(0.001, now - stellarcraft$lastTime));

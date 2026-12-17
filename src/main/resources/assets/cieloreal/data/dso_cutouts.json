@@ -1,0 +1,3134 @@
+{
+ "version": 1,
+ "source": "Stellarium nebulae/default (GPLv2+ / individual credits)",
+ "entries": {
+  "NGC 3372": {
+   "file": "dso_ngc_3372.png",
+   "worldCoords": [
+    [
+     163.98,
+     -61.3168
+    ],
+    [
+     157.8101,
+     -61.2812
+    ],
+    [
+     158.143,
+     -58.3275
+    ],
+    [
+     163.7832,
+     -58.3588
+    ]
+   ],
+   "credit": "{\"short\" : \"Harel Boren\",\"infoUrl\": \"http://www.pbase.com/boren/image/151851961/original\"}",
+   "source": "Stellarium nebulae/default/etaCarinae.png"
+  },
+  "NGC 3532": {
+   "file": "dso_ngc_3532.png",
+   "worldCoords": [
+    [
+     166.954,
+     -59.0192
+    ],
+    [
+     165.8424,
+     -59.019
+    ],
+    [
+     165.8508,
+     -58.4472
+    ],
+    [
+     166.9441,
+     -58.4472
+    ]
+   ],
+   "credit": "{\"short\" : \"ESO\",\"infoUrl\": \"https://www.eso.org/public/images/eso1439a/\"}",
+   "source": "Stellarium nebulae/default/n3532.png"
+  },
+  "NGC 0869": {
+   "file": "dso_ngc_0869.png",
+   "worldCoords": [
+    [
+     36.2464,
+     56.6371
+    ],
+    [
+     34.2082,
+     56.4965
+    ],
+    [
+     33.9144,
+     57.6168
+    ],
+    [
+     36.01425,
+     57.7618
+    ]
+   ],
+   "credit": "{\"short\" : \"Maxime Spano\"}",
+   "source": "Stellarium nebulae/default/n869-884spano.png"
+  },
+  "NGC 2264": {
+   "file": "dso_ngc_2264.png",
+   "worldCoords": [
+    [
+     101.9569,
+     7.4362
+    ],
+    [
+     97.4181,
+     7.5785
+    ],
+    [
+     97.5169,
+     12.1697
+    ],
+    [
+     102.1149,
+     12.0417
+    ]
+   ],
+   "credit": "{\"short\" : \"Giuseppe Donatiello, post-processing: Sun Shuwei\",\"infoUrl\": \"https://flickr.com/photos/133259498@N05/52927746141/\"}",
+   "source": "Stellarium nebulae/default/n2264.png"
+  },
+  "NGC 7000": {
+   "file": "dso_ngc_7000.png",
+   "worldCoords": [
+    [
+     316.7411,
+     41.8383
+    ],
+    [
+     311.1343,
+     42.0255
+    ],
+    [
+     311.1982,
+     46.2025
+    ],
+    [
+     317.2162,
+     45.9995
+    ]
+   ],
+   "credit": "{\"short\" : \"Adam Block/Steward Observatory/University of Arizona\",\"infoUrl\": \"http://www.caelumobservatory.com/gallery/n7000astrograph.shtml\"}",
+   "source": "Stellarium nebulae/default/n7000.png"
+  },
+  "IC 2944": {
+   "file": "dso_ic_2944.png",
+   "worldCoords": [
+    [
+     175.8976,
+     -64.1877
+    ],
+    [
+     171.591,
+     -64.1742
+    ],
+    [
+     171.7531,
+     -62.3001
+    ],
+    [
+     175.7884,
+     -62.3114
+    ]
+   ],
+   "credit": "{\"Short\" : \"Dylan O'Donnell\",\"infoUrl\": \"http://deography.com/ic2944-running-chicken-nebula/\"}",
+   "source": "Stellarium nebulae/default/ic2944.png"
+  },
+  "NGC 1499": {
+   "file": "dso_ngc_1499.png",
+   "worldCoords": [
+    [
+     62.0851,
+     34.5972
+    ],
+    [
+     58.2295,
+     34.6213
+    ],
+    [
+     58.1822,
+     37.7877
+    ],
+    [
+     62.1935,
+     37.7646
+    ]
+   ],
+   "credit": "{\"short\" : \"Zhao Jingna\"}",
+   "source": "Stellarium nebulae/default/n1499.png"
+  },
+  "NGC 3766": {
+   "file": "dso_ngc_3766.png",
+   "worldCoords": [
+    [
+     174.2478,
+     -61.718
+    ],
+    [
+     173.8257,
+     -61.7183
+    ],
+    [
+     173.8271,
+     -61.5183
+    ],
+    [
+     174.247,
+     -61.5178
+    ]
+   ],
+   "credit": "{\"short\" : \"ESO\",\"infoUrl\": \"http://www.eso.org/public/images/eso1326a/\"}",
+   "source": "Stellarium nebulae/default/n3766.png"
+  },
+  "NGC 5139": {
+   "file": "dso_ngc_5139.png",
+   "worldCoords": [
+    [
+     202.4709,
+     -47.9968
+    ],
+    [
+     200.9161,
+     -48.0071
+    ],
+    [
+     200.9191,
+     -46.9631
+    ],
+    [
+     202.4449,
+     -46.9523
+    ]
+   ],
+   "credit": "{\"short\" : \"Jose Mtanous\",\"infoUrl\": \"https://commons.wikimedia.org/wiki/File:Omega_centauri.jpg\"}",
+   "source": "Stellarium nebulae/default/n5139.png"
+  },
+  "NGC 6087": {
+   "file": "dso_ngc_6087.png",
+   "worldCoords": [
+    [
+     245.0408,
+     -58.1625
+    ],
+    [
+     244.3543,
+     -58.1609
+    ],
+    [
+     244.3608,
+     -57.7987
+    ],
+    [
+     245.0403,
+     -57.8004
+    ]
+   ],
+   "credit": "{\"short\" : \"Tian Mai, Image processing: Sun Shuwei\"}",
+   "source": "Stellarium nebulae/default/n6087.png"
+  },
+  "NGC 0457": {
+   "file": "dso_ngc_0457.png",
+   "worldCoords": [
+    [
+     20.1593,
+     58.0407
+    ],
+    [
+     19.463,
+     58.1328
+    ],
+    [
+     19.636,
+     58.5008
+    ],
+    [
+     20.3385,
+     58.4077
+    ]
+   ],
+   "credit": "{\"Short\":\"Plover Hill Observatory\",\"infoUrl\": \"http://www.madpc.co.uk/~peterv/\"}",
+   "source": "Stellarium nebulae/default/n457-vasey.png"
+  },
+  "NGC 6960": {
+   "file": "dso_ngc_6960.png",
+   "worldCoords": [
+    [
+     315.8752,
+     29.5222
+    ],
+    [
+     311.7748,
+     28.1769
+    ],
+    [
+     310.11,
+     31.7295
+    ],
+    [
+     314.3417,
+     33.1323
+    ]
+   ],
+   "credit": "{\"short\" : \"Jose A Mtanous\",\"infoUrl\": \"https://commons.wikimedia.org/wiki/File:Veil_Nebula_Complex_NGC_6960,_6992,_6995,_6974,_6979,_IC_1340.jpg\"}",
+   "source": "Stellarium nebulae/default/n6960.png"
+  },
+  "IC 5146": {
+   "file": "dso_ic_5146.png",
+   "worldCoords": [
+    [
+     328.5582,
+     47.1141
+    ],
+    [
+     328.1111,
+     47.1124
+    ],
+    [
+     328.1078,
+     47.4172
+    ],
+    [
+     328.5582,
+     47.4183
+    ]
+   ],
+   "credit": "{\"short\" : \"Hewholooks\",\"infoUrl\": \"https://commons.wikimedia.org/wiki/File:CocoonHunterWilson.jpg\"}",
+   "source": "Stellarium nebulae/default/ic5146.png"
+  },
+  "NGC 7023": {
+   "file": "dso_ngc_7023.png",
+   "worldCoords": [
+    [
+     316.9048,
+     67.5776
+    ],
+    [
+     313.8861,
+     67.5771
+    ],
+    [
+     313.8056,
+     68.7265
+    ],
+    [
+     316.9812,
+     68.7269
+    ]
+   ],
+   "credit": "{\"short\" : \"NASA\", \"infoUrl\": \"https://www.spacetelescope.org/images/heic0915b/\"}",
+   "source": "Stellarium nebulae/default/n7023.png"
+  },
+  "NGC 5128": {
+   "file": "dso_ngc_5128.png",
+   "worldCoords": [
+    [
+     201.7664,
+     -43.2767
+    ],
+    [
+     201.0071,
+     -43.2769
+    ],
+    [
+     201.0107,
+     -42.7245
+    ],
+    [
+     201.7629,
+     -42.7243
+    ]
+   ],
+   "credit": "{\"short\" : \"ESO\",\"infoUrl\": \"https://www.eso.org/public/images/eso1221a/n\"}",
+   "source": "Stellarium nebulae/default/n5128.png"
+  },
+  "NGC 7293": {
+   "file": "dso_ngc_7293.png",
+   "worldCoords": [
+    [
+     337.6491,
+     -21.0648
+    ],
+    [
+     337.1525,
+     -21.0649
+    ],
+    [
+     337.1528,
+     -20.6016
+    ],
+    [
+     337.6478,
+     -20.6015
+    ]
+   ],
+   "credit": "{\"short\" : \"Dylan O'Donnell\", \"infoUrl\": \"https://deography.com/the-eye-of-god-helix-nebula-ngc-7293/\"}",
+   "source": "Stellarium nebulae/default/n7293.png"
+  },
+  "NGC 6888": {
+   "file": "dso_ngc_6888.png",
+   "worldCoords": [
+    [
+     303.2366,
+     38.1884
+    ],
+    [
+     302.8589,
+     38.1891
+    ],
+    [
+     302.8589,
+     38.4857
+    ],
+    [
+     303.238,
+     38.4855
+    ]
+   ],
+   "credit": "{\"short\" : \"Jschulman555\", \"infoUrl\": \"https://commons.wikimedia.org/wiki/File:NGC6888_Crescent_nebula.jpg\"}",
+   "source": "Stellarium nebulae/default/n6888.png"
+  },
+  "NGC 3242": {
+   "file": "dso_ngc_3242.png",
+   "worldCoords": [
+    [
+     156.2384,
+     -18.6864
+    ],
+    [
+     156.1456,
+     -18.686
+    ],
+    [
+     156.1459,
+     -18.5979
+    ],
+    [
+     156.2398,
+     -18.5988
+    ]
+   ],
+   "credit": "{\"short\" : \"Adam Block/Mount Lemmon SkyCenter/University of Arizona\",\"infoUrl\": \"http://www.caelumobservatory.com/gallery/n3242.shtml\"}",
+   "source": "Stellarium nebulae/default/n3242.png"
+  },
+  "NGC 7009": {
+   "file": "dso_ngc_7009.png",
+   "worldCoords": [
+    [
+     316.0661,
+     -11.3837
+    ],
+    [
+     316.0249,
+     -11.3837
+    ],
+    [
+     316.0249,
+     -11.3433
+    ],
+    [
+     316.0661,
+     -11.3433
+    ]
+   ],
+   "credit": "{\"short\" : \"ESO/J. Walsh\",\"infoUrl\": \"https://www.eso.org/public/images/eso1731a/\"}",
+   "source": "Stellarium nebulae/default/n7009.png"
+  },
+  "NGC 3918": {
+   "file": "dso_ngc_3918.png",
+   "worldCoords": [
+    [
+     177.5843,
+     -57.1857
+    ],
+    [
+     177.5678,
+     -57.1877
+    ],
+    [
+     177.5643,
+     -57.1787
+    ],
+    [
+     177.5808,
+     -57.1768
+    ]
+   ],
+   "credit": "{\"short\" : \"NASA, ESA, the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration, and A. Evans (University of Virginia, Charlottesville/NRAO/Stony Brook University)\",\"infoUrl\": \"www.spacetelescope.org/images/potw1015a/\"}",
+   "source": "Stellarium nebulae/default/n3918.png"
+  },
+  "NGC 7662": {
+   "file": "dso_ngc_7662.png",
+   "worldCoords": [
+    [
+     351.4995,
+     42.5163
+    ],
+    [
+     351.4489,
+     42.5163
+    ],
+    [
+     351.4489,
+     42.5537
+    ],
+    [
+     351.4995,
+     42.5537
+    ]
+   ],
+   "credit": "{\"short\" : \"Gianluca.pollastri\",\"infoUrl\": \"https://commons.wikimedia.org/wiki/File:NGC7662_curves_20_rgb_merge_gradient_cropx1.5_crop.jpg\"}",
+   "source": "Stellarium nebulae/default/n7662.png"
+  },
+  "NGC 1316": {
+   "file": "dso_ngc_1316.png",
+   "worldCoords": [
+    [
+     50.9045,
+     -37.4104
+    ],
+    [
+     50.4165,
+     -37.4104
+    ],
+    [
+     50.4181,
+     -37.0229
+    ],
+    [
+     50.9031,
+     -37.0229
+    ]
+   ],
+   "credit": "{\"short\" : \"ESO, post-processing: Sun Shuwei\",\"infoUrl\": \"https://www.eso.org/public/images/eso1411a/\"}",
+   "source": "Stellarium nebulae/default/n1316.png"
+  },
+  "NGC 6543": {
+   "file": "dso_ngc_6543.png",
+   "worldCoords": [
+    [
+     269.839,
+     66.5544
+    ],
+    [
+     269.4398,
+     66.5541
+    ],
+    [
+     269.4379,
+     66.713
+    ],
+    [
+     269.8396,
+     66.7132
+    ]
+   ],
+   "credit": "{\"short\" : \"Adam Block/Mount Lemmon SkyCenter/University of Arizona\", \"infoUrl\": \"http://www.caelumobservatory.com/gallery/n6543.shtml\"}",
+   "source": "Stellarium nebulae/default/n6543.png"
+  },
+  "NGC 6946": {
+   "file": "dso_ngc_6946.png",
+   "worldCoords": [
+    [
+     -51.2027,
+     60.014
+    ],
+    [
+     -51.5591,
+     60.1122
+    ],
+    [
+     -51.362,
+     60.2901
+    ],
+    [
+     -51.0043,
+     60.1915
+    ]
+   ],
+   "credit": "{\"short\" : \"Stephane Dumont\"}",
+   "source": "Stellarium nebulae/default/n6946dumont.png"
+  },
+  "NGC 3115": {
+   "file": "dso_ngc_3115.png",
+   "worldCoords": [
+    [
+     151.3762,
+     -7.7865
+    ],
+    [
+     151.2398,
+     -7.7865
+    ],
+    [
+     151.2398,
+     -7.6513
+    ],
+    [
+     151.3762,
+     -7.6513
+    ]
+   ],
+   "credit": "{\"short\" : \"Mi Lan\"}",
+   "source": "Stellarium nebulae/default/n3115.png"
+  },
+  "NGC 3132": {
+   "file": "dso_ngc_3132.png",
+   "worldCoords": [
+    [
+     151.8027,
+     -40.4652
+    ],
+    [
+     151.7191,
+     -40.4651
+    ],
+    [
+     151.7191,
+     -40.4012
+    ],
+    [
+     151.8027,
+     -40.4013
+    ]
+   ],
+   "credit": "{\"short\" : \"Adam Block/Mount Lemmon SkyCenter/University of Arizona\",\"infoUrl\": \"http://www.caelumobservatory.com/gallery/n3132.shtml\"}",
+   "source": "Stellarium nebulae/default/n3132.png"
+  },
+  "NGC 4631": {
+   "file": "dso_ngc_4631.png",
+   "worldCoords": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "credit": "{\"Short\":\"Plover Hill Observatory\",\"infoUrl\": \"http://www.madpc.co.uk/~peterv/\"}",
+   "source": "Stellarium nebulae/default/n4631-vasey.png"
+  },
+  "NGC 6818": {
+   "file": "dso_ngc_6818.png",
+   "worldCoords": [
+    [
+     296.0046,
+     -14.1662
+    ],
+    [
+     295.9788,
+     -14.1662
+    ],
+    [
+     295.9788,
+     -14.1412
+    ],
+    [
+     296.0046,
+     -14.1412
+    ]
+   ],
+   "credit": "{\"short\" : \"Robert Rubin (NASA/ESA Ames Research Center), Reginald Dufour and Matt Browning (Rice University), Patrick Harrington (University of Maryland), and NASA/ESA\",\"infoUrl\": \"https://www.spacetelescope.org/images/opo9811h/\"}",
+   "source": "Stellarium nebulae/default/n6818.png"
+  },
+  "NGC 6826": {
+   "file": "dso_ngc_6826.png",
+   "worldCoords": [
+    [
+     296.2032,
+     50.519
+    ],
+    [
+     296.1907,
+     50.5239
+    ],
+    [
+     296.1983,
+     50.5318
+    ],
+    [
+     296.2108,
+     50.5269
+    ]
+   ],
+   "credit": "{\"short\" : \"NASA, ESA, the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration, and A. Evans (University of Virginia, Charlottesville/NRAO/Stony Brook University)\",\"infoUrl\": \"http://www.spacetelescope.org/images/opo9738d/\"}",
+   "source": "Stellarium nebulae/default/n6826.png"
+  },
+  "NGC 6302": {
+   "file": "dso_ngc_6302.png",
+   "worldCoords": [
+    [
+     258.4977,
+     -37.1522
+    ],
+    [
+     258.372,
+     -37.1519
+    ],
+    [
+     258.3725,
+     -37.0517
+    ],
+    [
+     258.4979,
+     -37.052
+    ]
+   ],
+   "credit": "{\"short\" : \"Adam Block/Mount Lemmon SkyCenter/University of Arizona\",\"infoUrl\": \"http://www.caelumobservatory.com/gallery/n6302.shtml\"}",
+   "source": "Stellarium nebulae/default/n6302.png"
+  },
+  "NGC 2392": {
+   "file": "dso_ngc_2392.png",
+   "worldCoords": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "credit": "{\"Short\":\"Plover Hill Observatory\",\"infoUrl\": \"http://www.madpc.co.uk/~peterv/\"}",
+   "source": "Stellarium nebulae/default/n2392-vasey.png"
+  },
+  "NGC 4490": {
+   "file": "dso_ngc_4490.png",
+   "worldCoords": [
+    [
+     187.7836,
+     41.6042
+    ],
+    [
+     187.5669,
+     41.5447
+    ],
+    [
+     187.4869,
+     41.7071
+    ],
+    [
+     187.7045,
+     41.7666
+    ]
+   ],
+   "credit": "{\"short\" : \"Jschulman555\", \"infoUrl\": \"https://commons.wikimedia.org/wiki/File:NGC4490.jpg\"}",
+   "source": "Stellarium nebulae/default/n4490.png"
+  },
+  "NGC 1555": {
+   "file": "dso_ngc_1555.png",
+   "worldCoords": [
+    [
+     65.6222,
+     19.5787
+    ],
+    [
+     65.5082,
+     19.3673
+    ],
+    [
+     65.284,
+     19.475
+    ],
+    [
+     65.3974,
+     19.6859
+    ]
+   ],
+   "credit": "{\"short\" : \"Adam Block/Mount Lemmon SkyCenter/University of Arizona\",\"infoUrl\": \"http://www.caelumobservatory.com/gallery/n1555.shtml\"}",
+   "source": "Stellarium nebulae/default/n1555.png"
+  },
+  "IC 0405": {
+   "file": "dso_ic_0405.png",
+   "worldCoords": [
+    [
+     80.2838,
+     32.8992
+    ],
+    [
+     77.8917,
+     32.8864
+    ],
+    [
+     77.8451,
+     34.8937
+    ],
+    [
+     80.2947,
+     34.9106
+    ]
+   ],
+   "credit": "{\"short\" : \"Giuseppe Donatiello, post-processing: Sun Shuwei\", \"infoUrl\": \"https://flickr.com/photos/133259498@N05/54237051434/\"}",
+   "source": "Stellarium nebulae/default/ic405.png"
+  },
+  "NGC 6822": {
+   "file": "dso_ngc_6822.png",
+   "worldCoords": [
+    [
+     296.4281,
+     -14.9903
+    ],
+    [
+     296.0269,
+     -14.9903
+    ],
+    [
+     296.0269,
+     -14.6025
+    ],
+    [
+     296.4281,
+     -14.6025
+    ]
+   ],
+   "credit": "{\"short\" : \"ESO\", \"infoUrl\": \"https://www.eso.org/public/images/eso0938a/\"}",
+   "source": "Stellarium nebulae/default/n6822.png"
+  },
+  "NGC 4038": {
+   "file": "dso_ngc_4038.png",
+   "worldCoords": [
+    [
+     180.6965,
+     -19.1056
+    ],
+    [
+     180.2559,
+     -19.1057
+    ],
+    [
+     180.2562,
+     -18.6895
+    ],
+    [
+     180.6958,
+     -18.6895
+    ]
+   ],
+   "credit": "{\"Short\": \"NASA, ESA, the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration, and A. Evans (University of Virginia, Charlottesville/NRAO/Stony Brook University)\", \"infoUrl\": \"https://www.spacetelescope.org/images/heic0812c/\"}",
+   "source": "Stellarium nebulae/default/n4038-9.png"
+  },
+  "IC 2574": {
+   "file": "dso_ic_2574.png",
+   "worldCoords": [
+    [
+     157.4295,
+     68.2926
+    ],
+    [
+     156.7344,
+     68.2963
+    ],
+    [
+     156.7406,
+     68.5535
+    ],
+    [
+     157.4434,
+     68.5501
+    ]
+   ],
+   "credit": "{\"short\" : \"Jerry Macon, post-processing: Sun Shuwei\",\"infoUrl\": \"https://commons.wikimedia.org/wiki/File:IC_2574_Coddington%27s_Nebula_(Dwarf_Spiral_Galaxy).jpg\"}",
+   "source": "Stellarium nebulae/default/ic2574.png"
+  },
+  "M 44": {
+   "file": "dso_m044.png",
+   "worldCoords": [
+    [
+     130.5426,
+     19.0194
+    ],
+    [
+     129.3201,
+     19.0839
+    ],
+    [
+     129.3875,
+     20.2393
+    ],
+    [
+     130.6182,
+     20.1733
+    ]
+   ],
+   "credit": "{\"short\" : \"Giuseppe Donatiello\", \"infoUrl\": \"https://commons.wikimedia.org/wiki/File:Messier_44_2018.jpg\"}",
+   "source": "Stellarium nebulae/default/m44.png"
+  },
+  "M 7": {
+   "file": "dso_m007.png",
+   "worldCoords": [
+    [
+     268.7988,
+     -35.0611
+    ],
+    [
+     268.1445,
+     -35.0608
+    ],
+    [
+     268.1464,
+     -34.5258
+    ],
+    [
+     268.7967,
+     -34.5259
+    ]
+   ],
+   "credit": "{\"short\" : \"ESO, post-processing: Sun Shuwei\", \"infoUrl\": \"https://www.eso.org/public/images/eso1406a/\"}",
+   "source": "Stellarium nebulae/default/m7.png"
+  },
+  "M 31": {
+   "file": "dso_m031.png",
+   "worldCoords": [
+    [
+     12.6537,
+     39.8284
+    ],
+    [
+     8.9795,
+     39.6673
+    ],
+    [
+     8.6791,
+     42.4868
+    ],
+    [
+     12.5152,
+     42.6567
+    ]
+   ],
+   "credit": "{\"short\" : \"LEE ang HG731GZ\"}",
+   "source": "Stellarium nebulae/default/m31.png"
+  },
+  "M 42": {
+   "file": "dso_m042.png",
+   "worldCoords": [
+    [
+     86.083,
+     -7.122
+    ],
+    [
+     82.8645,
+     -7.5215
+    ],
+    [
+     82.4686,
+     -4.3286
+    ],
+    [
+     85.6746,
+     -3.9321
+    ]
+   ],
+   "credit": "{\"short\" : \"HG731GZ\"}",
+   "source": "Stellarium nebulae/default/m42.png"
+  },
+  "M 6": {
+   "file": "dso_m006.png",
+   "worldCoords": [
+    [
+     -94.6498,
+     -32.5023
+    ],
+    [
+     -95.212,
+     -32.5211
+    ],
+    [
+     -95.2327,
+     -32.047
+    ],
+    [
+     -94.6735,
+     -32.0283
+    ]
+   ],
+   "credit": "{\"short\" : \"Grasslands Observatory\", \"infoUrl\": \"http://www.grasslands.org/\"}",
+   "source": "Stellarium nebulae/default/m6.png"
+  },
+  "M 47": {
+   "file": "dso_m047.png",
+   "worldCoords": [
+    [
+     114.319,
+     -14.717
+    ],
+    [
+     113.894,
+     -14.724
+    ],
+    [
+     113.8875,
+     -14.3108
+    ],
+    [
+     114.3125,
+     -14.305
+    ]
+   ],
+   "credit": "{\"short\" : \"Trevor Gerdes\", \"infoUrl\": \"http://sarcasmogerdes.dyndns.org/\"}",
+   "source": "Stellarium nebulae/default/m47-trev.png"
+  },
+  "M 41": {
+   "file": "dso_m041.png",
+   "worldCoords": [
+    [
+     101.6385,
+     -20.854
+    ],
+    [
+     101.4018,
+     -20.8861
+    ],
+    [
+     101.3677,
+     -20.6649
+    ],
+    [
+     101.604,
+     -20.6328
+    ]
+   ],
+   "credit": "{\"short\" : \"Grasslands Observatory\", \"infoUrl\": \"http://www.grasslands.org/\"}",
+   "source": "Stellarium nebulae/default/m41.png"
+  },
+  "M 25": {
+   "file": "dso_m025.png",
+   "worldCoords": [
+    [
+     -81.945,
+     -19.3085
+    ],
+    [
+     -82.1832,
+     -19.3167
+    ],
+    [
+     -82.1922,
+     -19.0925
+    ],
+    [
+     -81.9542,
+     -19.0835
+    ]
+   ],
+   "credit": "{\"short\" : \"Grasslands Observatory\", \"infoUrl\": \"http://www.grasslands.org/\"}",
+   "source": "Stellarium nebulae/default/m25.png"
+  },
+  "M 39": {
+   "file": "dso_m039.png",
+   "worldCoords": [
+    [
+     323.4337,
+     48.1821
+    ],
+    [
+     322.6879,
+     48.1772
+    ],
+    [
+     322.6667,
+     48.6745
+    ],
+    [
+     323.4217,
+     48.6889
+    ]
+   ],
+   "credit": "{\"short\" : \"DSS\"}",
+   "source": "Stellarium nebulae/default/m39-dss.png"
+  },
+  "M 10": {
+   "file": "dso_m010.png",
+   "worldCoords": [
+    [
+     254.4552,
+     -4.2803
+    ],
+    [
+     254.1195,
+     -4.2786
+    ],
+    [
+     254.1226,
+     -3.9421
+    ],
+    [
+     254.458,
+     -3.9455
+    ]
+   ],
+   "credit": "{\"short\" : \"Starhopper\",\"infoUrl\": \"https://commons.wikimedia.org/wiki/File:M010.jpg\"}",
+   "source": "Stellarium nebulae/default/m10.png"
+  },
+  "M 22": {
+   "file": "dso_m022.png",
+   "worldCoords": [
+    [
+     279.343,
+     -24.1185
+    ],
+    [
+     278.8634,
+     -24.1179
+    ],
+    [
+     278.8642,
+     -23.6772
+    ],
+    [
+     279.344,
+     -23.6795
+    ]
+   ],
+   "credit": "{\"short\" : \"Hewholooks\",\"infoUrl\": \"https://commons.wikimedia.org/wiki/File:M22HunterWilson.jpg\"}",
+   "source": "Stellarium nebulae/default/m22.png"
+  },
+  "M 34": {
+   "file": "dso_m034.png",
+   "worldCoords": [
+    [
+     40.739,
+     42.7039
+    ],
+    [
+     40.4515,
+     42.6706
+    ],
+    [
+     40.4055,
+     42.8819
+    ],
+    [
+     40.694,
+     42.9153
+    ]
+   ],
+   "credit": "{\"short\" : \"Grasslands Observatory\", \"infoUrl\": \"http://www.grasslands.org/\"}",
+   "source": "Stellarium nebulae/default/m34.png"
+  },
+  "M 4": {
+   "file": "dso_m004.png",
+   "worldCoords": [
+    [
+     246.3099,
+     -26.8894
+    ],
+    [
+     245.5092,
+     -26.8946
+    ],
+    [
+     245.503,
+     -26.1781
+    ],
+    [
+     246.2991,
+     -26.1719
+    ]
+   ],
+   "credit": "{\"short\" : \"Starhopper\",\"infoUrl\": \"https://commons.wikimedia.org/wiki/File:Messier_4.jpg\"}",
+   "source": "Stellarium nebulae/default/m4.png"
+  },
+  "M 23": {
+   "file": "dso_m023.png",
+   "worldCoords": [
+    [
+     -90.659,
+     -19.1313
+    ],
+    [
+     -90.8883,
+     -19.1395
+    ],
+    [
+     -90.8969,
+     -18.9228
+    ],
+    [
+     -90.6678,
+     -18.9146
+    ]
+   ],
+   "credit": "{\"short\" : \"Grasslands Observatory\", \"infoUrl\": \"http://www.grasslands.org/\"}",
+   "source": "Stellarium nebulae/default/m23.png"
+  },
+  "M 19": {
+   "file": "dso_m019.png",
+   "worldCoords": [
+    [
+     255.7959,
+     -26.4019
+    ],
+    [
+     255.5006,
+     -26.3918
+    ],
+    [
+     255.5123,
+     -26.1273
+    ],
+    [
+     255.8069,
+     -26.1375
+    ]
+   ],
+   "credit": "{\"short\" : \"Doug Williams, REU Program/NOIRLab/NSF/AURA, post-processing: Sun Shuwei\",\"infoUrl\": \"https://noirlab.edu/public/images/noao-m19/\"}",
+   "source": "Stellarium nebulae/default/m19.png"
+  },
+  "M 37": {
+   "file": "dso_m037.png",
+   "worldCoords": [
+    [
+     88.2047,
+     32.4504
+    ],
+    [
+     87.9458,
+     32.4168
+    ],
+    [
+     87.9056,
+     32.6353
+    ],
+    [
+     88.1651,
+     32.6689
+    ]
+   ],
+   "credit": "{\"short\" : \"Grasslands Observatory\", \"infoUrl\": \"http://www.grasslands.org/\"}",
+   "source": "Stellarium nebulae/default/m37.png"
+  },
+  "M 35": {
+   "file": "dso_m035.png",
+   "worldCoords": [
+    [
+     92.4055,
+     24.232
+    ],
+    [
+     92.1633,
+     24.1984
+    ],
+    [
+     92.128,
+     24.4197
+    ],
+    [
+     92.3693,
+     24.4534
+    ]
+   ],
+   "credit": "{\"short\" : \"Grasslands Observatory\", \"infoUrl\": \"http://www.grasslands.org/\"}",
+   "source": "Stellarium nebulae/default/m35.png"
+  },
+  "M 14": {
+   "file": "dso_m014.png",
+   "worldCoords": [
+    [
+     264.5057,
+     -3.3544
+    ],
+    [
+     264.2933,
+     -3.3542
+    ],
+    [
+     264.2935,
+     -3.1423
+    ],
+    [
+     264.5046,
+     -3.1423
+    ]
+   ],
+   "credit": "{\"short\" : \"Hewholooks\",\"infoUrl\": \"https://commons.wikimedia.org/wiki/File:M14HunterWilson.jpg\"}",
+   "source": "Stellarium nebulae/default/m14.png"
+  },
+  "M 33": {
+   "file": "dso_m033.png",
+   "worldCoords": [
+    [
+     24.5389,
+     30.5842
+    ],
+    [
+     23.3977,
+     29.7536
+    ],
+    [
+     22.426,
+     30.7322
+    ],
+    [
+     23.5697,
+     31.5705
+    ]
+   ],
+   "credit": "{\"short\" : \"HG731GZ\"}",
+   "source": "Stellarium nebulae/default/m33.png"
+  },
+  "M 48": {
+   "file": "dso_m048.png",
+   "worldCoords": [
+    [
+     123.5572,
+     -5.8593
+    ],
+    [
+     123.3409,
+     -5.8674
+    ],
+    [
+     123.3328,
+     -5.6523
+    ],
+    [
+     123.549,
+     -5.6442
+    ]
+   ],
+   "credit": "{\"short\" : \"Grasslands Observatory\", \"infoUrl\": \"http://www.grasslands.org/\"}",
+   "source": "Stellarium nebulae/default/m48.png"
+  },
+  "M 13": {
+   "file": "dso_m013.png",
+   "worldCoords": [
+    [
+     250.6992,
+     36.2385
+    ],
+    [
+     250.1458,
+     36.2355
+    ],
+    [
+     250.1402,
+     36.6821
+    ],
+    [
+     250.6964,
+     36.6854
+    ]
+   ],
+   "credit": "{\"short\" : \"Starhopper\",\"infoUrl\": \"https://commons.wikimedia.org/wiki/File:M013.jpg\"}",
+   "source": "Stellarium nebulae/default/m13.png"
+  },
+  "M 8": {
+   "file": "dso_m008.png",
+   "worldCoords": [
+    [
+     272.9501,
+     -25.1911
+    ],
+    [
+     270.2975,
+     -25.3538
+    ],
+    [
+     270.1469,
+     -22.9536
+    ],
+    [
+     272.7492,
+     -22.7959
+    ]
+   ],
+   "credit": "{\"short\" : \"Dylan O'Donnell\", \"infoUrl\": \"http://deography.com/m8-lagoon-nebula-ngc6559/\"}",
+   "source": "Stellarium nebulae/default/m8.png"
+  },
+  "M 11": {
+   "file": "dso_m011.png",
+   "worldCoords": [
+    [
+     -77.098,
+     -6.3738
+    ],
+    [
+     -77.3252,
+     -6.3825
+    ],
+    [
+     -77.3339,
+     -6.1567
+    ],
+    [
+     -77.1068,
+     -6.1481
+    ]
+   ],
+   "credit": "{\"short\" : \"Grasslands Observatory\", \"infoUrl\": \"http://www.grasslands.org/\"}",
+   "source": "Stellarium nebulae/default/m11.png"
+  },
+  "M 50": {
+   "file": "dso_m050.png",
+   "worldCoords": [
+    [
+     105.8115,
+     -8.4688
+    ],
+    [
+     105.5896,
+     -8.4779
+    ],
+    [
+     105.5805,
+     -8.2583
+    ],
+    [
+     105.8023,
+     -8.2493
+    ]
+   ],
+   "credit": "{\"short\" : \"Grasslands Observatory\", \"infoUrl\": \"http://www.grasslands.org/\"}",
+   "source": "Stellarium nebulae/default/m50.png"
+  },
+  "M 21": {
+   "file": "dso_m021.png",
+   "worldCoords": [
+    [
+     271.1613,
+     -22.59535
+    ],
+    [
+     270.9408,
+     -22.60232
+    ],
+    [
+     270.9337,
+     -22.39865
+    ],
+    [
+     271.1542,
+     -22.39168
+    ]
+   ],
+   "credit": "{\"short\" : \"Trevor Gerdes\", \"infoUrl\": \"http://sracasmogerdes.dyndns.org/\"}",
+   "source": "Stellarium nebulae/default/m21-trev.png"
+  },
+  "M 5": {
+   "file": "dso_m005.png",
+   "worldCoords": [
+    [
+     229.8962,
+     1.818
+    ],
+    [
+     229.3815,
+     1.8198
+    ],
+    [
+     229.3832,
+     2.3343
+    ],
+    [
+     229.898,
+     2.333
+    ]
+   ],
+   "credit": "{\"short\" : \"Starhopper\",\"infoUrl\": \"https://commons.wikimedia.org/wiki/File:Messier_5.jpg\"}",
+   "source": "Stellarium nebulae/default/m5.png"
+  },
+  "M 36": {
+   "file": "dso_m036.png",
+   "worldCoords": [
+    [
+     84.2067,
+     34.0315
+    ],
+    [
+     83.9403,
+     33.9986
+    ],
+    [
+     83.9002,
+     34.2193
+    ],
+    [
+     84.1672,
+     34.2523
+    ]
+   ],
+   "credit": "{\"short\" : \"Grasslands Observatory\", \"infoUrl\": \"http://www.grasslands.org/\"}",
+   "source": "Stellarium nebulae/default/m36.png"
+  },
+  "M 16": {
+   "file": "dso_m016.png",
+   "worldCoords": [
+    [
+     275.6711,
+     -14.2988
+    ],
+    [
+     274.2266,
+     -14.7144
+    ],
+    [
+     273.803,
+     -13.3131
+    ],
+    [
+     275.2407,
+     -12.8992
+    ]
+   ],
+   "credit": "{\"short\" : \"Sun Gang\"}",
+   "source": "Stellarium nebulae/default/m16.png"
+  },
+  "M 12": {
+   "file": "dso_m012.png",
+   "worldCoords": [
+    [
+     251.9518,
+     -2.0893
+    ],
+    [
+     251.664,
+     -2.0893
+    ],
+    [
+     251.6638,
+     -1.8017
+    ],
+    [
+     251.9516,
+     -1.8017
+    ]
+   ],
+   "credit": "{\"short\" : \"Hewholooks\",\"infoUrl\": \"https://commons.wikimedia.org/wiki/File:M12HunterWilson.jpg\"}",
+   "source": "Stellarium nebulae/default/m12.png"
+  },
+  "M 46": {
+   "file": "dso_m046.png",
+   "worldCoords": [
+    [
+     115.5734,
+     -14.8459
+    ],
+    [
+     115.345,
+     -14.8598
+    ],
+    [
+     115.3307,
+     -14.6391
+    ],
+    [
+     115.5589,
+     -14.6251
+    ]
+   ],
+   "credit": "{\"short\" : \"Grasslands Observatory\", \"infoUrl\": \"http://www.grasslands.org/\"}",
+   "source": "Stellarium nebulae/default/m46.png"
+  },
+  "M 93": {
+   "file": "dso_m093.png",
+   "worldCoords": [
+    [
+     116.2384,
+     -23.9751
+    ],
+    [
+     116.0027,
+     -23.9834
+    ],
+    [
+     115.9938,
+     -23.768
+    ],
+    [
+     116.2291,
+     -23.7597
+    ]
+   ],
+   "credit": "{\"short\" : \"Grasslands Observatory\", \"infoUrl\": \"http://www.grasslands.org/\"}",
+   "source": "Stellarium nebulae/default/m93.png"
+  },
+  "M 2": {
+   "file": "dso_m002.png",
+   "worldCoords": [
+    [
+     323.4989,
+     -0.9794
+    ],
+    [
+     323.22,
+     -0.9794
+    ],
+    [
+     323.2201,
+     -0.6994
+    ],
+    [
+     323.499,
+     -0.6994
+    ]
+   ],
+   "credit": "{\"short\" : \"Starhopper\",\"infoUrl\": \"https://commons.wikimedia.org/wiki/File:M002.jpg\"}",
+   "source": "Stellarium nebulae/default/m2.png"
+  },
+  "M 15": {
+   "file": "dso_m015.png",
+   "worldCoords": [
+    [
+     322.6612,
+     11.9656
+    ],
+    [
+     322.2728,
+     12.0068
+    ],
+    [
+     322.3147,
+     12.3865
+    ],
+    [
+     322.7035,
+     12.3453
+    ]
+   ],
+   "credit": "{\"Short\":\"Plover Hill Observatory\",\"infoUrl\": \"http://www.madpc.co.uk/~peterv/\"}",
+   "source": "Stellarium nebulae/default/m15-vasey.png"
+  },
+  "M 3": {
+   "file": "dso_m003.png",
+   "worldCoords": [
+    [
+     205.8042,
+     28.154
+    ],
+    [
+     205.2979,
+     28.1532
+    ],
+    [
+     205.2956,
+     28.5993
+    ],
+    [
+     205.8037,
+     28.6005
+    ]
+   ],
+   "credit": "{\"Short\": \"Starhopper\", \"infoUrl\": \"https://commons.wikimedia.org/wiki/File:Messier_3.jpg\"}",
+   "source": "Stellarium nebulae/default/m3.png"
+  },
+  "M 38": {
+   "file": "dso_m038.png",
+   "worldCoords": [
+    [
+     82.3231,
+     35.7774
+    ],
+    [
+     82.05438,
+     35.7434
+    ],
+    [
+     82.012,
+     35.9614
+    ],
+    [
+     82.2814,
+     35.9955
+    ]
+   ],
+   "credit": "{\"short\" : \"Grasslands Observatory\", \"infoUrl\": \"http://www.grasslands.org/\"}",
+   "source": "Stellarium nebulae/default/m38.png"
+  },
+  "M 62": {
+   "file": "dso_m062.png",
+   "worldCoords": [
+    [
+     255.4361,
+     -30.2282
+    ],
+    [
+     255.1642,
+     -30.2282
+    ],
+    [
+     255.1641,
+     -29.9922
+    ],
+    [
+     255.4362,
+     -29.9922
+    ]
+   ],
+   "credit": "{\"short\" : \"Hewholooks\",\"infoUrl\": \"https://commons.wikimedia.org/wiki/File:M62HunterWilson.jpg\"}",
+   "source": "Stellarium nebulae/default/m62.png"
+  },
+  "M 55": {
+   "file": "dso_m055.png",
+   "worldCoords": [
+    [
+     295.1974,
+     -31.1377
+    ],
+    [
+     294.7857,
+     -31.1366
+    ],
+    [
+     294.7876,
+     -30.7827
+    ],
+    [
+     295.1984,
+     -30.7837
+    ]
+   ],
+   "credit": "{\"short\" : \"Hewholooks\",\"infoUrl\": \"https://commons.wikimedia.org/wiki/File:M55HunterWilson.jpg\"}",
+   "source": "Stellarium nebulae/default/m55.png"
+  },
+  "M 92": {
+   "file": "dso_m092.png",
+   "worldCoords": [
+    [
+     259.4591,
+     43.0027
+    ],
+    [
+     259.1217,
+     43.0009
+    ],
+    [
+     259.1182,
+     43.2473
+    ],
+    [
+     259.4568,
+     43.2493
+    ]
+   ],
+   "credit": "{\"short\" : \"Hewholooks\",\"infoUrl\": \"https://commons.wikimedia.org/wiki/File:M92HunterWilson.jpg\"}",
+   "source": "Stellarium nebulae/default/m92.png"
+  },
+  "M 29": {
+   "file": "dso_m029.png",
+   "worldCoords": [
+    [
+     -53.8527,
+     38.4179
+    ],
+    [
+     -54.1286,
+     38.3861
+    ],
+    [
+     -54.1697,
+     38.6023
+    ],
+    [
+     -53.893,
+     38.6342
+    ]
+   ],
+   "credit": "{\"short\" : \"Grasslands Observatory\", \"infoUrl\": \"http://www.grasslands.org/\"}",
+   "source": "Stellarium nebulae/default/m29.png"
+  },
+  "M 67": {
+   "file": "dso_m067.png",
+   "worldCoords": [
+    [
+     132.9885,
+     11.6697
+    ],
+    [
+     132.7623,
+     11.6671
+    ],
+    [
+     132.7594,
+     11.8886
+    ],
+    [
+     132.9858,
+     11.8913
+    ]
+   ],
+   "credit": "{\"short\" : \"Grasslands Observatory\", \"infoUrl\": \"http://www.grasslands.org/\"}",
+   "source": "Stellarium nebulae/default/m67.png"
+  },
+  "M 18": {
+   "file": "dso_m018.png",
+   "worldCoords": [
+    [
+     -84.8844,
+     -17.2023
+    ],
+    [
+     -85.1166,
+     -17.2109
+    ],
+    [
+     -85.1254,
+     -16.9892
+    ],
+    [
+     -84.8936,
+     -16.9806
+    ]
+   ],
+   "credit": "{\"short\" : \"Grasslands Observatory\", \"infoUrl\": \"http://www.grasslands.org/\"}",
+   "source": "Stellarium nebulae/default/m18.png"
+  },
+  "M 28": {
+   "file": "dso_m028.png",
+   "worldCoords": [
+    [
+     276.1978,
+     -24.9288
+    ],
+    [
+     276.0748,
+     -24.9276
+    ],
+    [
+     276.0762,
+     -24.816
+    ],
+    [
+     276.1993,
+     -24.8168
+    ]
+   ],
+   "credit": "{\"short\" : \"Starhopper\", \"infoUrl\": \"https://commons.wikimedia.org/wiki/File:M028.jpg\"}",
+   "source": "Stellarium nebulae/default/m28.png"
+  },
+  "M 52": {
+   "file": "dso_m052.png",
+   "worldCoords": [
+    [
+     -8.6152,
+     61.4983
+    ],
+    [
+     -9.074,
+     61.4637
+    ],
+    [
+     -9.1484,
+     61.6826
+    ],
+    [
+     -8.6865,
+     61.7174
+    ]
+   ],
+   "credit": "{\"short\" : \"Grasslands Observatory\", \"infoUrl\": \"http://www.grasslands.org/\"}",
+   "source": "Stellarium nebulae/default/m52.png"
+  },
+  "M 81": {
+   "file": "dso_m081.png",
+   "worldCoords": [
+    [
+     149.5567,
+     68.8259
+    ],
+    [
+     148.2393,
+     68.8276
+    ],
+    [
+     148.2298,
+     69.3029
+    ],
+    [
+     149.5748,
+     69.3014
+    ]
+   ],
+   "credit": "{\"Short\":\"Kees Scherer, post-processing: Sun Shuwei\", \"infoUrl\": \"https://www.flickr.com/photos/kees-scherer/39830303935/\"}",
+   "source": "Stellarium nebulae/default/m81.png"
+  },
+  "M 17": {
+   "file": "dso_m017.png",
+   "worldCoords": [
+    [
+     275.4221,
+     -16.5786
+    ],
+    [
+     274.7231,
+     -16.3399
+    ],
+    [
+     274.9727,
+     -15.6695
+    ],
+    [
+     275.6695,
+     -15.9082
+    ]
+   ],
+   "credit": "{\"short\" : \"Dylan O'Donnell\",\"infoUrl\": \"http://deography.com/the-tree-of-life-m17-omega-nebula/\"}",
+   "source": "Stellarium nebulae/default/m17.png"
+  },
+  "M 30": {
+   "file": "dso_m030.png",
+   "worldCoords": [
+    [
+     325.2011,
+     -23.2804
+    ],
+    [
+     324.9799,
+     -23.2804
+    ],
+    [
+     324.9795,
+     -23.077
+    ],
+    [
+     325.2004,
+     -23.077
+    ]
+   ],
+   "credit": "{\"short\" : \"Starhopper\",\"infoUrl\": \"https://commons.wikimedia.org/wiki/File:M030-starhopper.jpg\"}",
+   "source": "Stellarium nebulae/default/m30.png"
+  },
+  "M 83": {
+   "file": "dso_m083.png",
+   "worldCoords": [
+    [
+     204.4444,
+     -30.0319
+    ],
+    [
+     204.0712,
+     -30.0323
+    ],
+    [
+     204.0714,
+     -29.7091
+    ],
+    [
+     204.4435,
+     -29.7088
+    ]
+   ],
+   "credit": "{\"short\" : \"TRAPPIST/E. Jehin/ESO\",\"infoUrl\": \"https://www.eso.org/public/images/eso1023d/\"}",
+   "source": "Stellarium nebulae/default/m83.png"
+  },
+  "M 80": {
+   "file": "dso_m080.png",
+   "worldCoords": [
+    [
+     244.3683,
+     -23.072
+    ],
+    [
+     244.1578,
+     -23.0753
+    ],
+    [
+     244.1543,
+     -22.8817
+    ],
+    [
+     244.3644,
+     -22.8782
+    ]
+   ],
+   "credit": "{\"short\" : \"NOIRLab/NSF/AURA, post-processing: Sun Shuwei\", \"infoUrl\": \"https://commons.wikimedia.org/wiki/File:M80,_NGC_6093_(noao-m80).jpg\"}",
+   "source": "Stellarium nebulae/default/m80.png"
+  },
+  "M 103": {
+   "file": "dso_m103.png",
+   "worldCoords": [
+    [
+     23.5981,
+     60.5759
+    ],
+    [
+     23.1566,
+     60.5419
+    ],
+    [
+     23.08564,
+     60.7588
+    ],
+    [
+     23.5301,
+     60.793
+    ]
+   ],
+   "credit": "{\"short\" : \"Grasslands Observatory\", \"infoUrl\": \"http://www.grasslands.org/\"}",
+   "source": "Stellarium nebulae/default/m103.png"
+  },
+  "M 27": {
+   "file": "dso_m027.png",
+   "worldCoords": [
+    [
+     -60.0221,
+     22.6538
+    ],
+    [
+     -60.1725,
+     22.6505
+    ],
+    [
+     -60.1762,
+     22.789
+    ],
+    [
+     -60.025,
+     22.7931
+    ]
+   ],
+   "credit": "{\"short\" : \"Stephane Dumont\"}",
+   "source": "Stellarium nebulae/default/m27dumont.png"
+  },
+  "M 69": {
+   "file": "dso_m069.png",
+   "worldCoords": [
+    [
+     277.9595,
+     -32.4469
+    ],
+    [
+     277.7185,
+     -32.4469
+    ],
+    [
+     277.7185,
+     -32.2433
+    ],
+    [
+     277.9595,
+     -32.2433
+    ]
+   ],
+   "credit": "{\"short\" : \"Starhopper\",\"infoUrl\": \"https://commons.wikimedia.org/wiki/File:Messier_69.jpg\"}",
+   "source": "Stellarium nebulae/default/m69.png"
+  },
+  "M 54": {
+   "file": "dso_m054.png",
+   "worldCoords": [
+    [
+     283.88,
+     -30.5733
+    ],
+    [
+     283.6553,
+     -30.5793
+    ],
+    [
+     283.6487,
+     -30.3858
+    ],
+    [
+     283.8731,
+     -30.3798
+    ]
+   ],
+   "credit": "{\"short\" : \"REU Program/NOIRLab/NSF/AURA, post-processing: Sun Shuwei\",\"infoUrl\": \"https://noirlab.edu/public/images/noao-m54/\"}",
+   "source": "Stellarium nebulae/default/m54.png"
+  },
+  "M 53": {
+   "file": "dso_m053.png",
+   "worldCoords": [
+    [
+     198.3499,
+     18.045
+    ],
+    [
+     198.1052,
+     18.0462
+    ],
+    [
+     198.1068,
+     18.2794
+    ],
+    [
+     198.3518,
+     18.278
+    ]
+   ],
+   "credit": "{\"short\" : \"Starhopper\",\"infoUrl\": \"https://commons.wikimedia.org/wiki/File:Messier_53.jpg\"}",
+   "source": "Stellarium nebulae/default/m53.png"
+  },
+  "M 70": {
+   "file": "dso_m070.png",
+   "worldCoords": [
+    [
+     280.8844,
+     -32.3569
+    ],
+    [
+     280.7278,
+     -32.3611
+    ],
+    [
+     280.723,
+     -32.2288
+    ],
+    [
+     280.8793,
+     -32.2246
+    ]
+   ],
+   "credit": "{\"short\" : \"REU program/NOIRLab/NSF/AURA, post-processing: Sun Shuwei\", \"infoUrl\": \"https://noirlab.edu/public/images/noao-m70/\"}",
+   "source": "Stellarium nebulae/default/m70.png"
+  },
+  "M 101": {
+   "file": "dso_m101.png",
+   "worldCoords": [
+    [
+     211.4445,
+     54.0215
+    ],
+    [
+     210.2719,
+     54.0221
+    ],
+    [
+     210.2635,
+     54.7104
+    ],
+    [
+     211.4548,
+     54.7102
+    ]
+   ],
+   "credit": "{\"Short\": \"Plover Hill Observatory\", \"infoUrl\": \"http://www.madpc.co.uk/~peterv/\"}",
+   "source": "Stellarium nebulae/default/m101-vasey.png"
+  },
+  "M 107": {
+   "file": "dso_m107.png",
+   "worldCoords": [
+    [
+     248.2562,
+     -13.1847
+    ],
+    [
+     247.9991,
+     -13.1831
+    ],
+    [
+     248.0017,
+     -12.9327
+    ],
+    [
+     248.2579,
+     -12.9348
+    ]
+   ],
+   "credit": "{\"short\" : \"Starhopper\",\"infoUrl\": \"https://commons.wikimedia.org/wiki/File:M107-starhopper.jpg\"}",
+   "source": "Stellarium nebulae/default/m107.png"
+  },
+  "M 68": {
+   "file": "dso_m068.png",
+   "worldCoords": [
+    [
+     189.9671,
+     -26.8348
+    ],
+    [
+     189.7702,
+     -26.8348
+    ],
+    [
+     189.7704,
+     -26.6593
+    ],
+    [
+     189.967,
+     -26.6593
+    ]
+   ],
+   "credit": "{\"short\" : \"This image file was remixed, transformed, and post-processed by Sun Shuwei from the original file. The original image file was published by Yu-Hang Kuo at https://www.flickr.com/photos/143529236@N06/47278554542/.\"}",
+   "source": "Stellarium nebulae/default/m68.png"
+  },
+  "M 78": {
+   "file": "dso_m078.png",
+   "worldCoords": [
+    [
+     87.4427,
+     -0.5844
+    ],
+    [
+     86.0792,
+     -0.5344
+    ],
+    [
+     86.1292,
+     0.8286
+    ],
+    [
+     87.4924,
+     0.7787
+    ]
+   ],
+   "credit": "{\"Short\": \"Manuel Peitsch, post-processing: Sun Shuwei\", \"infoUrl\": \"https://manuel-astro.ch/project/messier-78/\"}",
+   "source": "Stellarium nebulae/default/m78.png"
+  },
+  "M 79": {
+   "file": "dso_m079.png",
+   "worldCoords": [
+    [
+     81.1788,
+     -24.6169
+    ],
+    [
+     80.932,
+     -24.6472
+    ],
+    [
+     80.9,
+     -24.4274
+    ],
+    [
+     81.1425,
+     -24.395
+    ]
+   ],
+   "credit": "{\"short\" : \"Grasslands Observatory\", \"infoUrl\": \"http://www.grasslands.org/\"}",
+   "source": "Stellarium nebulae/default/m79.png"
+  },
+  "M 71": {
+   "file": "dso_m071.png",
+   "worldCoords": [
+    [
+     298.5356,
+     18.6962
+    ],
+    [
+     298.3516,
+     18.6962
+    ],
+    [
+     298.3516,
+     18.8707
+    ],
+    [
+     298.536,
+     18.8706
+    ]
+   ],
+   "credit": "{\"short\" : \"Starhopper\",\"infoUrl\": \"https://commons.wikimedia.org/wiki/File:M71-starhopper.jpg\"}",
+   "source": "Stellarium nebulae/default/m71.png"
+  },
+  "M 94": {
+   "file": "dso_m094.png",
+   "worldCoords": [
+    [
+     192.9438,
+     40.9495
+    ],
+    [
+     192.4996,
+     40.9495
+    ],
+    [
+     192.4992,
+     41.2845
+    ],
+    [
+     192.9444,
+     41.2842
+    ]
+   ],
+   "credit": "{\"short\" : \"Starhopper\",\"infoUrl\": \"https://commons.wikimedia.org/wiki/File:M094.jpg\"}",
+   "source": "Stellarium nebulae/default/m94.png"
+  },
+  "M 75": {
+   "file": "dso_m075.png",
+   "worldCoords": [
+    [
+     301.5753,
+     -21.9687
+    ],
+    [
+     301.4697,
+     -21.969
+    ],
+    [
+     301.4693,
+     -21.8711
+    ],
+    [
+     301.575,
+     -21.8703
+    ]
+   ],
+   "credit": "{\"short\" : \"Starhopper\",\"infoUrl\": \"https://commons.wikimedia.org/wiki/File:M075.jpg\"}",
+   "source": "Stellarium nebulae/default/m75.png"
+  },
+  "M 49": {
+   "file": "dso_m049.png",
+   "worldCoords": [
+    [
+     187.8293,
+     7.768
+    ],
+    [
+     187.159,
+     7.7675
+    ],
+    [
+     187.1584,
+     8.4318
+    ],
+    [
+     187.8299,
+     8.4319
+    ]
+   ],
+   "credit": "{\"short\" : \"Sloan Digital Sky Survey\",\"infoUrl\": \"https://live-sdss4org-dr14.pantheonsite.io/\"}",
+   "source": "Stellarium nebulae/default/m49.png"
+  },
+  "M 82": {
+   "file": "dso_m082.png",
+   "worldCoords": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "credit": "{\"short\" : \"Plover Hill Observatory\", \"infoUrl\": \"http://www.madpc.co.uk/~peterv/\"}",
+   "source": "Stellarium nebulae/default/m82-vasey.png"
+  },
+  "M 51": {
+   "file": "dso_m051.png",
+   "worldCoords": [
+    [
+     202.6985,
+     47.0004
+    ],
+    [
+     202.15,
+     47.0807
+    ],
+    [
+     202.267,
+     47.4546
+    ],
+    [
+     202.819,
+     47.374
+    ]
+   ],
+   "credit": "{\"Short\":\"Plover Hill Observatory\",\"infoUrl\": \"http://www.madpc.co.uk/~peterv/\"}",
+   "source": "Stellarium nebulae/default/m51-vasey.png"
+  },
+  "M 1": {
+   "file": "dso_m001.png",
+   "worldCoords": [
+    [
+     83.697,
+     21.9454
+    ],
+    [
+     83.551,
+     21.9559
+    ],
+    [
+     83.5621,
+     22.0906
+    ],
+    [
+     83.7082,
+     22.0803
+    ]
+   ],
+   "credit": "{\"short\" : \"Stephane Dumont\"}",
+   "source": "Stellarium nebulae/default/m1dumont.png"
+  },
+  "M 56": {
+   "file": "dso_m056.png",
+   "worldCoords": [
+    [
+     289.2311,
+     30.1201
+    ],
+    [
+     289.0698,
+     30.1197
+    ],
+    [
+     289.0683,
+     30.2595
+    ],
+    [
+     289.2303,
+     30.2603
+    ]
+   ],
+   "credit": "{\"short\" : \"Hewholooks\",\"infoUrl\": \"https://commons.wikimedia.org/wiki/File:M56HunterWilson.jpg\"}",
+   "source": "Stellarium nebulae/default/m56.png"
+  },
+  "M 9": {
+   "file": "dso_m009.png",
+   "worldCoords": [
+    [
+     259.8703,
+     -18.5858
+    ],
+    [
+     259.7254,
+     -18.5858
+    ],
+    [
+     259.7255,
+     -18.4485
+    ],
+    [
+     259.8703,
+     -18.4485
+    ]
+   ],
+   "credit": "{\"short\" : \"This image file was remixed, transformed, and post-processed by Sun Shuwei from the original file. The original image file was published by Yu-Hang Kuo at https://www.flickr.com/photos/143529236@N06/48912773222/\"}",
+   "source": "Stellarium nebulae/default/m9.png"
+  },
+  "M 20": {
+   "file": "dso_m020.png",
+   "worldCoords": [
+    [
+     270.8906,
+     -23.2528
+    ],
+    [
+     270.2961,
+     -23.2424
+    ],
+    [
+     270.309,
+     -22.6959
+    ],
+    [
+     270.9014,
+     -22.7064
+    ]
+   ],
+   "credit": "{\"short\" : \"Hewholooks\",\"infoUrl\":\"https://commons.wikimedia.org/wiki/File:TrifidHunterWilson.jpg\"}",
+   "source": "Stellarium nebulae/default/m20.png"
+  },
+  "M 64": {
+   "file": "dso_m064.png",
+   "worldCoords": [
+    [
+     194.2789,
+     21.5887
+    ],
+    [
+     194.0805,
+     21.5882
+    ],
+    [
+     194.0802,
+     21.7729
+    ],
+    [
+     194.279,
+     21.773
+    ]
+   ],
+   "credit": "{\"short\" : \"Adam Block/Mount Lemmon SkyCenter/University of Arizona\",\"infoUrl\": \"http://www.caelumobservatory.com/gallery/m64.shtml\"}",
+   "source": "Stellarium nebulae/default/m64.png"
+  },
+  "M 104": {
+   "file": "dso_m104.png",
+   "worldCoords": [
+    [
+     190.1291,
+     -11.7588
+    ],
+    [
+     189.8647,
+     -11.7588
+    ],
+    [
+     189.8646,
+     -11.5001
+    ],
+    [
+     190.1288,
+     -11.5001
+    ]
+   ],
+   "credit": "{\"short\" : \"Adam Block/Mount Lemmon SkyCenter/University of Arizona & Ngc1535, post-processing: Sun Shuwei\",\"infoUrl\": \"https://commons.wikimedia.org/wiki/File:M104_Sombrero_Galaxy_from_the_Mount_Lemmon_SkyCenter_Schulman_Telescope_courtesy_Adam_Block.jpg\"}",
+   "source": "Stellarium nebulae/default/m104.png"
+  },
+  "M 63": {
+   "file": "dso_m063.png",
+   "worldCoords": [
+    [
+     199.0209,
+     41.865
+    ],
+    [
+     198.724,
+     41.9983
+    ],
+    [
+     198.9032,
+     42.2193
+    ],
+    [
+     199.2014,
+     42.0856
+    ]
+   ],
+   "credit": "{\"Short\": \"Plover Hill Observatory\", \"infoUrl\": \"http://www.madpc.co.uk/~peterv/\"}",
+   "source": "Stellarium nebulae/default/m63-vasey.png"
+  },
+  "M 60": {
+   "file": "dso_m060.png",
+   "worldCoords": [
+    [
+     191.0735,
+     11.3083
+    ],
+    [
+     190.6628,
+     11.3085
+    ],
+    [
+     190.6624,
+     11.7115
+    ],
+    [
+     191.074,
+     11.7113
+    ]
+   ],
+   "credit": "{\"short\" : \"Sloan Digital Sky Survey\",\"infoUrl\": \"https://live-sdss4org-dr14.pantheonsite.io/\"}",
+   "source": "Stellarium nebulae/default/m60.png"
+  },
+  "M 57": {
+   "file": "dso_m057.png",
+   "worldCoords": [
+    [
+     -76.5675,
+     33.011
+    ],
+    [
+     -76.6245,
+     32.997
+    ],
+    [
+     -76.6411,
+     33.0455
+    ],
+    [
+     -76.584,
+     33.059
+    ]
+   ],
+   "credit": "{\"short\" : \"Stephane Dumont\"}",
+   "source": "Stellarium nebulae/default/m57dumont.png"
+  },
+  "M 26": {
+   "file": "dso_m026.png",
+   "worldCoords": [
+    [
+     -78.5487,
+     -9.4904
+    ],
+    [
+     -78.7719,
+     -9.4997
+    ],
+    [
+     -78.7813,
+     -9.2795
+    ],
+    [
+     -78.5582,
+     -9.2702
+    ]
+   ],
+   "credit": "{\"short\" : \"Grasslands Observatory\", \"infoUrl\": \"http://www.grasslands.org/\"}",
+   "source": "Stellarium nebulae/default/m26.png"
+  },
+  "M 66": {
+   "file": "dso_m066.png",
+   "worldCoords": [
+    [
+     170.1615,
+     12.8838
+    ],
+    [
+     169.9425,
+     12.8838
+    ],
+    [
+     169.9425,
+     13.0972
+    ],
+    [
+     170.1615,
+     13.0972
+    ]
+   ],
+   "credit": "{\"short\" : \"Adam Block/Mount Lemmon SkyCenter/University of Arizona\",\"infoUrl\": \"http://www.caelumobservatory.com/gallery/m66.shtml\"}",
+   "source": "Stellarium nebulae/default/m66.png"
+  },
+  "M 72": {
+   "file": "dso_m072.png",
+   "worldCoords": [
+    [
+     313.4306,
+     -12.6021
+    ],
+    [
+     313.3017,
+     -12.6008
+    ],
+    [
+     313.3031,
+     -12.475
+    ],
+    [
+     313.4319,
+     -12.4763
+    ]
+   ],
+   "credit": "{\"short\" : \"Starhopper, post-processing: Sun Shuwei\",\"infoUrl\": \"https://commons.wikimedia.org/wiki/File:Messierposter-V6-Starhopper-plain.jpg\"}",
+   "source": "Stellarium nebulae/default/m72.png"
+  },
+  "M 85": {
+   "file": "dso_m085.png",
+   "worldCoords": [
+    [
+     186.4439,
+     18.0942
+    ],
+    [
+     186.2564,
+     18.0973
+    ],
+    [
+     186.2595,
+     18.2756
+    ],
+    [
+     186.4473,
+     18.2725
+    ]
+   ],
+   "credit": "{\"short\" : \"Starhopper\",\"infoUrl\": \"https://commons.wikimedia.org/wiki/File:Messierposter-V6-Starhopper-plain.jpg\"}",
+   "source": "Stellarium nebulae/default/m85.png"
+  },
+  "M 96": {
+   "file": "dso_m096.png",
+   "worldCoords": [
+    [
+     161.8025,
+     11.7851
+    ],
+    [
+     161.6528,
+     11.7187
+    ],
+    [
+     161.5848,
+     11.8658
+    ],
+    [
+     161.7352,
+     11.9324
+    ]
+   ],
+   "credit": "{\"Short\": \"Plover Hill Observatory\", \"infoUrl\": \"http://www.madpc.co.uk/~peterv/\"}",
+   "source": "Stellarium nebulae/default/m96-vasey.png"
+  },
+  "M 105": {
+   "file": "dso_m105.png",
+   "worldCoords": [
+    [
+     162.1947,
+     12.4491
+    ],
+    [
+     161.8926,
+     12.4335
+    ],
+    [
+     161.8765,
+     12.7284
+    ],
+    [
+     162.1788,
+     12.7439
+    ]
+   ],
+   "credit": "{\"Short\": \"Plover Hill Observatory\", \"infoUrl\": \"http://www.madpc.co.uk/~peterv/\"}",
+   "source": "Stellarium nebulae/default/m105-vasey.png"
+  },
+  "M 77": {
+   "file": "dso_m077.png",
+   "worldCoords": [
+    [
+     40.7685,
+     -0.1067
+    ],
+    [
+     40.5735,
+     -0.1067
+    ],
+    [
+     40.5748,
+     0.0883
+    ],
+    [
+     40.76998,
+     0.089
+    ]
+   ],
+   "credit": "{\"short\" : \"Wang Lingyi\"}",
+   "source": "Stellarium nebulae/default/m77.png"
+  },
+  "M 106": {
+   "file": "dso_m106.png",
+   "worldCoords": [
+    [
+     185.107,
+     47.2362
+    ],
+    [
+     184.5948,
+     47.049
+    ],
+    [
+     184.3167,
+     47.397
+    ],
+    [
+     184.831,
+     47.5853
+    ]
+   ],
+   "credit": "{\"Short\":\"Plover Hill Observatory\",\"infoUrl\": \"http://www.madpc.co.uk/~peterv/\"}",
+   "source": "Stellarium nebulae/default/m106-vasey.png"
+  },
+  "M 74": {
+   "file": "dso_m074.png",
+   "worldCoords": [
+    [
+     24.2948,
+     15.6687
+    ],
+    [
+     24.0451,
+     15.6698
+    ],
+    [
+     24.0465,
+     15.9102
+    ],
+    [
+     24.2963,
+     15.909
+    ]
+   ],
+   "credit": "{\"short\" : \"Bart Delsaert\",\"infoUrl\": \"https://delsaert.com/\"}",
+   "source": "Stellarium nebulae/default/m74.png"
+  },
+  "M 65": {
+   "file": "dso_m065.png",
+   "worldCoords": [
+    [
+     169.8195,
+     13.0044
+    ],
+    [
+     169.6397,
+     13.0048
+    ],
+    [
+     169.6401,
+     13.1798
+    ],
+    [
+     169.8196,
+     13.1796
+    ]
+   ],
+   "credit": "{\"short\" : \"Adam Block/Mount Lemmon SkyCenter/University of Arizona\",\"infoUrl\": \"http://www.caelumobservatory.com/gallery/m65.shtml\"}",
+   "source": "Stellarium nebulae/default/m65.png"
+  },
+  "M 100": {
+   "file": "dso_m100.png",
+   "worldCoords": [
+    [
+     185.7957,
+     15.6737
+    ],
+    [
+     185.5813,
+     15.7768
+    ],
+    [
+     185.6881,
+     15.9828
+    ],
+    [
+     185.9023,
+     15.8807
+    ]
+   ],
+   "credit": "{\"short\" : \"Adam Block/Mount Lemmon SkyCenter/University of Arizona\",\"infoUrl\": \"http://www.caelumobservatory.com/gallery/m100.shtml\"}",
+   "source": "Stellarium nebulae/default/m100.png"
+  },
+  "M 90": {
+   "file": "dso_m090.png",
+   "worldCoords": [
+    [
+     189.3309,
+     13.0661
+    ],
+    [
+     189.0882,
+     13.0628
+    ],
+    [
+     189.085,
+     13.2991
+    ],
+    [
+     189.3275,
+     13.3026
+    ]
+   ],
+   "credit": "{\"short\" : \"NOIRLab/NSF/AURA, post-processing: Sun Shuwei\",\"infoUrl\": \"https://noirlab.edu/public/images/noao-m90/\"}",
+   "source": "Stellarium nebulae/default/m90.png"
+  },
+  "M 59": {
+   "file": "dso_m059.png",
+   "worldCoords": [
+    [
+     190.6304,
+     11.4695
+    ],
+    [
+     190.1449,
+     11.4691
+    ],
+    [
+     190.1444,
+     11.9449
+    ],
+    [
+     190.6306,
+     11.9451
+    ]
+   ],
+   "credit": "{\"short\" : \"Sloan Digital Sky Survey\",\"infoUrl\": \"https://live-sdss4org-dr14.pantheonsite.io/\"}",
+   "source": "Stellarium nebulae/default/m59.png"
+  },
+  "M 95": {
+   "file": "dso_m095.png",
+   "worldCoords": [
+    [
+     161.0708,
+     11.6209
+    ],
+    [
+     160.9072,
+     11.6209
+    ],
+    [
+     160.907,
+     11.7814
+    ],
+    [
+     161.0708,
+     11.7814
+    ]
+   ],
+   "credit": "{\"short\" : \"Jschulman555\",\"infoUrl\": \"https://commons.wikimedia.org/wiki/File:Messier_95.jpg\"}",
+   "source": "Stellarium nebulae/default/m95.png"
+  },
+  "M 99": {
+   "file": "dso_m099.png",
+   "worldCoords": [
+    [
+     184.7541,
+     14.3631
+    ],
+    [
+     184.6419,
+     14.3631
+    ],
+    [
+     184.6419,
+     14.4717
+    ],
+    [
+     184.7543,
+     14.4715
+    ]
+   ],
+   "credit": "{\"short\" : \"Adam Block/Mount Lemmon SkyCenter/University of Arizona\",\"infoUrl\": \"http://www.caelumobservatory.com/gallery/m99.shtml\"}",
+   "source": "Stellarium nebulae/default/m99.png"
+  },
+  "M 109": {
+   "file": "dso_m109.png",
+   "worldCoords": [
+    [
+     179.5239,
+     53.2908
+    ],
+    [
+     179.2549,
+     53.2993
+    ],
+    [
+     179.2685,
+     53.46
+    ],
+    [
+     179.5385,
+     53.4516
+    ]
+   ],
+   "credit": "{\"short\" : \"KPNO/NOIRLab/NSF/AURA/George Hatfield and Flynn Haase, post-processing: Sun Shuwei\",\"infoUrl\": \"https://noirlab.edu/public/images/noao-m109hatfield\"}",
+   "source": "Stellarium nebulae/default/m109.png"
+  },
+  "M 97": {
+   "file": "dso_m097.png",
+   "worldCoords": [
+    [
+     168.9254,
+     54.9504
+    ],
+    [
+     168.5863,
+     54.8934
+    ],
+    [
+     168.4859,
+     55.088
+    ],
+    [
+     168.8264,
+     55.1453
+    ]
+   ],
+   "credit": "{\"short\" : \"Stephane Dumont\"}",
+   "source": "Stellarium nebulae/default/m97dumont.png"
+  },
+  "M 108": {
+   "file": "dso_m108.png",
+   "worldCoords": [
+    [
+     168.0485,
+     55.5813
+    ],
+    [
+     167.7215,
+     55.5818
+    ],
+    [
+     167.7222,
+     55.7662
+    ],
+    [
+     168.0496,
+     55.7656
+    ]
+   ],
+   "credit": "{\"short\" : \"Hewholooks\", \"infoUrl\": \"https://en.wikipedia.org/wiki/File:M108HunterWilson.jpg\"}",
+   "source": "Stellarium nebulae/default/m108.png"
+  },
+  "M 89": {
+   "file": "dso_m089.png",
+   "worldCoords": [
+    [
+     189.0262,
+     12.4517
+    ],
+    [
+     188.8069,
+     12.4517
+    ],
+    [
+     188.8069,
+     12.6667
+    ],
+    [
+     189.02625,
+     12.6667
+    ]
+   ],
+   "credit": "{\"short\" : \"ESO/Digitized Sky Survey 2\",\"infoUrl\": \"https://www.eso.org/public/images/eso0919c/\"}",
+   "source": "Stellarium nebulae/default/m89.png"
+  },
+  "M 76": {
+   "file": "dso_m076.png",
+   "worldCoords": [
+    [
+     25.6755,
+     51.5288
+    ],
+    [
+     25.5058,
+     51.5149
+    ],
+    [
+     25.4836,
+     51.6203
+    ],
+    [
+     25.6533,
+     51.6342
+    ]
+   ],
+   "credit": "{\"Short\":\"Plover Hill Observatory\",\"infoUrl\": \"http://www.madpc.co.uk/~peterv/\"}",
+   "source": "Stellarium nebulae/default/m76-vasey.png"
+  },
+  "M 61": {
+   "file": "dso_m061.png",
+   "worldCoords": [
+    [
+     185.5438,
+     4.4088
+    ],
+    [
+     185.416,
+     4.4088
+    ],
+    [
+     185.416,
+     4.5362
+    ],
+    [
+     185.5438,
+     4.5362
+    ]
+   ],
+   "credit": "{\"short\" : \"Adam Block/Mount Lemmon SkyCenter/University of Arizona\",\"infoUrl\": \"http://www.caelumobservatory.com/gallery/m61.shtml\"}",
+   "source": "Stellarium nebulae/default/m61.png"
+  },
+  "M 58": {
+   "file": "dso_m058.png",
+   "worldCoords": [
+    [
+     189.6434,
+     11.7765
+    ],
+    [
+     189.3838,
+     11.5905
+    ],
+    [
+     189.1936,
+     11.8446
+    ],
+    [
+     189.4532,
+     12.0306
+    ]
+   ],
+   "credit": "{\"Short\":\"Plover Hill Observatory\",\"infoUrl\": \"http://www.madpc.co.uk/~peterv/\"}",
+   "source": "Stellarium nebulae/default/m58-vasey.png"
+  },
+  "M 88": {
+   "file": "dso_m088.png",
+   "worldCoords": [
+    [
+     188.0858,
+     14.3501
+    ],
+    [
+     187.9272,
+     14.3501
+    ],
+    [
+     187.9272,
+     14.5036
+    ],
+    [
+     188.0858,
+     14.5036
+    ]
+   ],
+   "credit": "{\"short\" : \"Hewholooks\",\"infoUrl\": \"https://commons.wikimedia.org/wiki/File:M88HunterWilson.jpg\"}",
+   "source": "Stellarium nebulae/default/m88.png"
+  },
+  "M 98": {
+   "file": "dso_m098.png",
+   "worldCoords": [
+    [
+     183.4908,
+     15.08411
+    ],
+    [
+     183.6216,
+     14.924
+    ],
+    [
+     183.4561,
+     14.7974
+    ],
+    [
+     183.3256,
+     14.9578
+    ]
+   ],
+   "credit": "{\"short\" : \"Clh288\",\"infoUrl\": \"https://commons.wikimedia.org/wiki/File:M-98.jpg\"}",
+   "source": "Stellarium nebulae/default/m98.png"
+  },
+  "M 91": {
+   "file": "dso_m091.png",
+   "worldCoords": [
+    [
+     188.9356,
+     14.429
+    ],
+    [
+     188.7904,
+     14.429
+    ],
+    [
+     188.7904,
+     14.5694
+    ],
+    [
+     188.9356,
+     14.5694
+    ]
+   ],
+   "credit": "{\"short\" : \"Adam Block/Mount Lemmon SkyCenter/University of Arizona\",\"infoUrl\": \"http://www.caelumobservatory.com/gallery/m91.shtml\"}",
+   "source": "Stellarium nebulae/default/m91.png"
+  }
+ }
+}

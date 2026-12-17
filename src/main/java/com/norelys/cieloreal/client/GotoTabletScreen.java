@@ -175,13 +175,17 @@ public class GotoTabletScreen extends Screen {
             msg = "Asegúrate de tener montado el tubo 70/600 mm.";
             return;
         }
-        // Align player camera directly with where the GoTo mount is currently pointing!
-        float yawMc = TelescopeBlockEntity.wrapDeg180(tb.yawDeg - 180.0f);
-        float pitchMc = -tb.pitchDeg;
+        // Align the player camera with the physical tube direction derived from the real RA/Dec axes.
+        SkyState st = SkyState.get();
+        double[] aa = TelescopeControl.mountAzAltRad(tb, st.site().latRad());
+        double tubeAltDeg = Math.toDegrees(aa[0]);
+        double tubeAzDeg = Astro.norm360(Math.toDegrees(aa[1]));
+        tb.syncDerivedAngles(st.site().latRad());
+        float yawMc = TelescopeBlockEntity.wrapDeg180((float) tubeAzDeg - 180.0f);
+        float pitchMc = -(float) Astro.clamp(tubeAltDeg, -89.0, 89.0);
         minecraft.player.setYRot(yawMc);
         minecraft.player.setXRot(pitchMc);
 
-        SkyState st = SkyState.get();
         st.telescopeApertureMm = 70.0;
         st.telescopeFocalMm = 600.0;
         TelescopePartBlock.EyepieceType eye = bs.getValue(TelescopePartBlock.EYEPIECE);
@@ -189,8 +193,8 @@ public class GotoTabletScreen extends Screen {
         st.hasDiagonal = bs.getValue(TelescopePartBlock.HAS_DIAGONAL);
         st.telescopeMountName = "Ecuatorial GoTo";
         st.activeTelescopePos = telescopePos;
-        st.liveTelescopeAzDeg = tb.yawDeg;
-        st.liveTelescopeAltDeg = tb.pitchDeg;
+        st.liveTelescopeAzDeg = (float) tubeAzDeg;
+        st.liveTelescopeAltDeg = (float) tubeAltDeg;
         st.telescopeActive = true;
         minecraft.setScreen(null);
     }
@@ -249,17 +253,19 @@ public class GotoTabletScreen extends Screen {
         g.drawString(font, "Coordenadas Horizontales (Alt / Az)", rightX, 111, 0xFF7EC8FF, false);
 
         TelescopeBlockEntity tb = be();
-        int sy = 212;
-        g.fill(rightX, sy, rightX + rightW, sy + 64, 0xFF0B1324);
-        g.renderOutline(rightX, sy, rightW, 64, 0xFF28436E);
+        int sy = 208;
+        g.fill(rightX, sy, rightX + rightW, sy + 76, 0xFF0B1324);
+        g.renderOutline(rightX, sy, rightW, 76, 0xFF28436E);
         if (tb != null) {
             String status = tb.slewing ? "ESTADO: MOVIENDO MOTORES (SLEWING)..." : (tb.tracking ? "ESTADO: SEGUIMIENTO SIDÉREO ACTIVO" : "ESTADO: EN ESPERA");
             int col = tb.slewing ? 0xFFFFB040 : (tb.tracking ? 0xFF78D6A4 : 0xFF8396B5);
             g.drawString(font, status, rightX + 8, sy + 8, col, false);
-            g.drawString(font, String.format(Locale.ROOT, "Tubo actual: Alt %.1f° · Az %.1f°", tb.pitchDeg, tb.yawDeg), rightX + 8, sy + 22, 0xFFD2E0F5, false);
-            if (!tb.targetName.isEmpty()) g.drawString(font, "Objetivo: " + tb.targetName, rightX + 8, sy + 35, 0xFFEAC870, false);
+            g.drawString(font, String.format(Locale.ROOT, "Tubo: Alt %.1f° · Az %.1f°", tb.pitchDeg, tb.yawDeg), rightX + 8, sy + 22, 0xFFD2E0F5, false);
+            g.drawString(font, String.format(Locale.ROOT, "Ejes: H(RA) %.2f° · Dec %.2f°", tb.raAxisDeg, tb.decAxisDeg), rightX + 8, sy + 34, 0xFF9ED6FF, false);
+            if (!tb.targetName.isEmpty()) g.drawString(font, "Objetivo: " + tb.targetName, rightX + 8, sy + 46, 0xFFEAC870, false);
+            if (tb.slewing) g.drawString(font, String.format(Locale.ROOT, "Vel. slew: %.1f°/s máx", com.norelys.cieloreal.astronomy.MountKinematics.SLEW_RATE_DEG_PER_SEC), rightX + 8, sy + 58, 0xFF8396B5, false);
         }
-        if (!msg.isEmpty()) g.drawString(font, msg, rightX, sy + 72, 0xFF78D6A4, false);
+        if (!msg.isEmpty()) g.drawString(font, msg, rightX, sy + 84, 0xFF78D6A4, false);
     }
 
     @Override

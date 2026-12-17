@@ -2,8 +2,6 @@ package com.norelys.cieloreal.mixin;
 
 import com.norelys.cieloreal.SkyState;
 import com.norelys.cieloreal.astronomy.Astro;
-import com.norelys.cieloreal.astronomy.SkyCache;
-import com.norelys.cieloreal.astronomy.SkySnapshot;
 import com.norelys.cieloreal.block.TelescopeBlockEntity;
 import com.norelys.cieloreal.client.TelescopeControl;
 import net.minecraft.client.Camera;
@@ -42,16 +40,14 @@ public class CameraMixin {
 
             double altDeg = st.liveTelescopeAltDeg;
             double azDeg = st.liveTelescopeAzDeg;
-            // Camera setup runs before the sky render, so compute the exact locked target direction here.
+            // While tracking, the camera looks along the physical optical tube (real RA/Dec axes + latitude),
+            // not along stale yaw/pitch fields or a camera-angle guess.
             if (st.telescopeTrackingLock && TelescopeControl.isGotoMount(mc, st)) {
                 TelescopeBlockEntity be = TelescopeControl.activeTelescope(mc, st);
                 if (be != null && be.hasTrackableTarget()) {
-                    SkySnapshot snap = SkyCache.snapshot(st.instant(), st.site());
-                    double[] altAz = new double[2];
-                    if (be.computeTargetHorizontal(snap, altAz)) {
-                        altDeg = Astro.clamp(Math.toDegrees(altAz[0]), -12.0, 88.0);
-                        azDeg = Astro.norm360(Math.toDegrees(altAz[1]));
-                    }
+                    double[] aa = TelescopeControl.mountAzAltRad(be, st.site().latRad());
+                    altDeg = Math.toDegrees(aa[0]);
+                    azDeg = Astro.norm360(Math.toDegrees(aa[1]));
                 }
             }
             double alt = Math.toRadians(altDeg);

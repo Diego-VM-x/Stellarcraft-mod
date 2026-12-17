@@ -241,6 +241,9 @@ public class TelescopeBlockEntityRenderer implements BlockEntityRenderer<Telesco
             // Latitude adjustment screw at the back with knurled black knob.
             d.cyl(CX, 0.120f, CZ - 0.190f, CX, 0.120f, CZ - 0.250f, 0.016f, 0.016f, 12, SILVER, true, true);
             d.knob(CX, 0.120f, CZ - 0.250f, CX, 0.120f, CZ - 0.282f, 0.038f, 10, be.mountKnobSpin * 0.4f, BLACK, STEEL);
+            // Sturdy pier neck joining the latitude wedge to the polar-axis housing above.
+            d.box(CX - 0.088f, 0.200f, CZ + 0.005f, CX + 0.088f, 0.275f, CZ + 0.165f, WHITE_WARM);
+            d.box(CX - 0.108f, 0.262f, CZ + 0.040f, CX + 0.108f, 0.306f, CZ + 0.190f, WHITE);
         }
     }
 
@@ -266,103 +269,121 @@ public class TelescopeBlockEntityRenderer implements BlockEntityRenderer<Telesco
 
 
 
-    // ================================================================== EQUATORIAL HEAD (real RA + Dec axes)
+    // ================================================================== EQUATORIAL HEAD (real RA + Dec axes, GEM T-shape)
+    /**
+     * Real German Equatorial Mount geometry. The polar frame is tilted by (latitude - 90 deg) so local +Y
+     * points to the North Celestial Pole and local +Z is the celestial equator on the meridian. The RA axis
+     * rotates around local +Y by -raAxisDeg (hour angle), the Dec axis rotates around local +X by -decAxisDeg.
+     * The OTA sits on a saddle on the +X end of the Dec shaft, while the counterweight bar is coaxial with the
+     * same Dec axis on the opposite (-X) side, so both rotate together around the polar axis.
+     */
     private void renderEquatorialHead(Draw d, PoseStack pose, MountType mount, TelescopeBlockEntity be, double tSec, BlockState state) {
         SkyState st = SkyState.get();
-        double latRad = Math.toRadians(st.site().latitudeDeg());
         double latDeg = st.site().latitudeDeg();
+        float raDeg = be.raAxisDeg;
+        float decDeg = be.decAxisDeg;
 
-        // Target direction in world coordinates (+X east, +Y up, +Z south) from the stored alt/az.
-        double alt = Math.toRadians(be.pitchDeg);
-        double az = Math.toRadians(be.yawDeg);
-        double vx = Math.cos(alt) * Math.sin(az);
-        double vy = Math.sin(alt);
-        double vz = -Math.cos(alt) * Math.cos(az);
-        // Express it in the polar-axis frame (north celestial pole on local +Y).
-        double wx = vx;
-        double wy = Math.cos(latRad) * vy - Math.sin(latRad) * vz;
-        double wz = Math.sin(latRad) * vy + Math.cos(latRad) * vz;
-        // Dec rotation about local X: tube looks along local -Z, so Rx(dec)*(0,0,-1) = (0, sin dec, -cos dec).
-        double decDeg = Math.toDegrees(Math.asin(Math.max(-1.0, Math.min(1.0, wy))));
-        // RA rotation about the polar axis (local Y) so the tube azimuth matches the target.
-        double raDeg = Math.toDegrees(Math.atan2(-wx, -wz));
+        final float RA_PIVOT_Y = 0.305f;
+        final float RA_PIVOT_Z = CZ + 0.110f; // 0.610: sits on the pier neck above the latitude wedge
+        final float DEC_ORIGIN_Y = 0.185f;    // Dec axis crosses the RA axis this far up the polar axis
+        final float DEC_SHAFT_X = 0.195f;     // +X end of Dec shaft carrying the saddle and tube
+        final float DEC_TUBE_Y = 0.155f;      // tube optical axis above the Dec shaft
 
-        final float RA_PIVOT_Y = 0.265f;
-        final float RA_PIVOT_Z = 0.170f; // south of the tripod adapter so the counterweight shaft hangs free
-        final float RA_LEN = 0.215f;
-
-        // ---- Yaw frame: column centre on the ground ----
+        // ---- base/polar frame ----
         pose.pushPose();
-        pose.translate(CX, 0f, CZ);
+        pose.translate(CX, RA_PIVOT_Y, RA_PIVOT_Z);
         d.m = pose.last().pose();
 
-        // ---- Polar frame: RA axis tilted by the observer's latitude toward the celestial pole ----
+        // Polar frame: local +Y = NCP, local +X = east, local +Z = celestial equator on meridian (south).
         pose.pushPose();
-        pose.translate(0f, RA_PIVOT_Y, RA_PIVOT_Z);
-        pose.mulPose(Axis.XP.rotationDegrees((float) -latDeg));
+        pose.mulPose(Axis.XP.rotationDegrees((float) (latDeg - 90.0)));
         d.m = pose.last().pose();
 
-        // RA housing along the polar axis (local +Y).
-        d.cylY(0f, 0f, 0.0f, 0.030f, 0.108f, 0.108f, 28, BLACK, true, true);
-        d.cylY(0f, 0f, 0.030f, 0.160f, 0.104f, 0.098f, 28, WHITE, false, false);
-        d.cylY(0f, 0f, 0.160f, 0.178f, 0.100f, 0.100f, 28, GREEN, true, true);
-        d.cylY(0f, 0f, 0.178f, RA_LEN, 0.096f, 0.086f, 28, WHITE, false, true);
+        // Static RA housing (connected to the pier neck at the pivot).
+        d.cylY(0f, 0f, -0.105f, -0.070f, 0.112f, 0.112f, 28, BLACK, true, true);
+        d.cylY(0f, 0f, -0.070f, 0.070f, 0.108f, 0.108f, 28, WHITE, true, true);
+        d.cylY(0f, 0f, 0.070f, 0.092f, 0.101f, 0.101f, 28, GREEN, true, true);
+        d.cylY(0f, 0f, 0.092f, 0.132f, 0.090f, 0.082f, 28, WHITE_WARM, true, true);
+        // Polar scope cover and latitude indexing knob on the rear (-Y, opposite NCP) end.
+        d.knob(0f, 0f, -0.108f, 0f, 0f, -0.142f, 0.032f, 9, be.mountKnobSpin * 0.3f, BLACK, STEEL);
 
         if (mount == MountType.EQ_GOTO) {
-            d.box(-0.172f, 0.050f, -0.050f, -0.085f, 0.180f, 0.055f, DARK);
-            d.box(-0.177f, 0.072f, -0.020f, -0.170f, 0.162f, 0.030f, GRAY);
-            d.box(-0.181f, 0.150f, 0.010f, -0.173f, 0.160f, 0.022f, LED_GREEN);
-            d.cylY(-0.125f, 0.040f, 0.050f, 0.018f, 0.016f, 0.016f, 10, SILVER, true, true);
+            // RA motor/electronics box bolted to the side of the RA housing.
+            d.box(-0.178f, -0.020f, -0.060f, -0.095f, 0.120f, 0.055f, DARK);
+            d.box(-0.183f, 0.000f, -0.030f, -0.176f, 0.095f, 0.025f, GRAY);
+            d.box(-0.187f, 0.080f, 0.000f, -0.179f, 0.090f, 0.012f, LED_GREEN);
+            d.cylY(-0.125f, 0.040f, -0.095f, -0.070f, 0.016f, 0.016f, 10, SILVER, true, true);
         }
 
-        // ---- Counterweight shaft: coaxial with the RA axis, pointing away from the pole (local -Y) ----
-        d.cylY(0f, 0f, -0.015f, -0.010f, 0.052f, 0.046f, 20, BLACK, true, true);
-        float shaftLen = 0.360f;
-        d.cylY(0f, 0f, -0.010f, -shaftLen, 0.021f, 0.021f, 14, SILVER, true, true);
-        d.cylY(0f, 0f, -shaftLen, -shaftLen - 0.022f, 0.027f, 0.023f, 14, BLACK, true, true);
+        // ---- RA rotating assembly ----
+        pose.pushPose();
+        pose.mulPose(Axis.YP.rotationDegrees(-raDeg));
+        d.m = pose.last().pose();
+        // Rotating hub emerging from the static RA housing up to the Dec housing.
+        d.cylY(0f, 0f, 0.100f, DEC_ORIGIN_Y + 0.072f, 0.080f, 0.074f, 26, WHITE_WARM, true, true);
+        d.cylY(0f, 0f, 0.126f, 0.140f, 0.094f, 0.094f, 26, STEEL, true, true);
+
+        // Origin at the intersection of the RA and Dec axes.
+        pose.pushPose();
+        pose.translate(0f, DEC_ORIGIN_Y, 0f);
+        d.m = pose.last().pose();
+
+        // Dec bearing housing coaxial with local X (perpendicular to the polar axis), fixed to the RA fork.
+        d.cylX(-0.105f, 0.105f, 0f, 0f, 0.074f, 0.074f, 26, WHITE, true, true);
+        d.cylX(-0.125f, -0.105f, 0f, 0f, 0.081f, 0.081f, 26, BLACK, true, true);
+        d.cylX(0.105f, 0.122f, 0f, 0f, 0.081f, 0.081f, 26, BLACK, true, true);
+        d.cylX(0.122f, 0.136f, 0f, 0f, 0.066f, 0.066f, 24, STEEL, true, true);
+
+        // ---- Dec rotating assembly (saddle, tube, counterweight bar) around local X ----
+        pose.pushPose();
+        pose.mulPose(Axis.XP.rotationDegrees(-decDeg));
+        d.m = pose.last().pose();
+
+        // Dec shaft through the housing towards the saddle (+X) and counterweight bar (-X).
+        d.cylX(-0.148f, DEC_SHAFT_X + 0.048f, 0f, 0f, 0.034f, 0.032f, 18, STEEL, true, true);
+        // Saddle block clamping the dovetail bar under the tube.
+        d.box(DEC_SHAFT_X - 0.070f, -0.052f, -0.130f, DEC_SHAFT_X + 0.070f, 0.040f, 0.130f, DARK);
+        d.box(DEC_SHAFT_X - 0.055f, 0.020f, -0.108f, DEC_SHAFT_X + 0.055f, 0.047f, 0.108f, BLACK);
+        d.cylX(DEC_SHAFT_X + 0.070f, DEC_SHAFT_X + 0.088f, 0f, 0f, 0.030f, 0.026f, 16, BLACK, true, true);
+
+        // Counterweight bar COAXIAL WITH THE DEC AXIS, opposite the tube (-X side).
+        final float BAR_LEN = 0.490f;
+        d.cylX(-0.134f, -0.158f, 0f, 0f, 0.050f, 0.042f, 20, BLACK, true, true);
+        d.cylX(-0.154f, -BAR_LEN, 0f, 0f, 0.022f, 0.020f, 16, SILVER, true, true);
+        d.cylX(-BAR_LEN, -BAR_LEN - 0.020f, 0f, 0f, 0.027f, 0.023f, 16, BLACK, true, true);
         if (be.counterweightPos > 0.001f) {
             float slide = Math.max(0f, Math.min(1f, be.counterweightAnim));
             int count = be.counterweightPos >= 0.5f ? 2 : 1;
-            float base = 0.120f + 0.060f * slide; // distance below the RA pivot along the shaft
+            float base = 0.265f + 0.080f * slide;
             for (int i = 0; i < count; i++) {
-                float yy = -(base + i * 0.078f);
-                renderCounterweight(d, 0f, yy, 0f, 0f, 1f, 0f, 0.100f, 0.050f, be);
+                float xx = -(base + i * 0.078f);
+                if (xx - 0.030f < -BAR_LEN) continue; // keep discs seated on the bar before the end cap
+                renderCounterweight(d, xx, 0f, 0f, 1f, 0f, 0f, 0.098f, 0.050f, be);
             }
         }
 
-        // ---- Dec axis: rotate about the polar axis (RA), then about local X (Dec) ----
-        pose.translate(0f, RA_LEN, 0f);
-        pose.mulPose(Axis.YP.rotationDegrees((float) raDeg));
-        d.m = pose.last().pose();
-        // Dec bearing housing at the top of the RA axis.
-        d.cylY(0f, 0f, -0.030f, 0.040f, 0.082f, 0.078f, 26, WHITE_WARM, true, true);
-
-        pose.pushPose();
-        pose.mulPose(Axis.XP.rotationDegrees((float) decDeg));
-        d.m = pose.last().pose();
-        // Dec rotation housing (cylinder along local X) + saddle block + clutch knobs.
-        d.cylX(-0.120f, 0.120f, 0.0f, 0.0f, 0.058f, 0.058f, 24, WHITE, true, true);
-        d.cylX(-0.142f, -0.118f, 0.0f, 0.0f, 0.066f, 0.066f, 24, BLACK, true, true);
-        d.cylX(0.118f, 0.142f, 0.0f, 0.0f, 0.066f, 0.066f, 24, BLACK, true, true);
-        d.box(-0.085f, -0.060f, -0.115f, 0.085f, 0.105f, 0.115f, DARK);
-        d.knob(-0.146f, 0.0f, 0.0f, -0.192f, 0.0f, 0.0f, 0.028f, 9, -be.mountKnobSpin, SILVER, STEEL);
-        d.knob(0.146f, 0.0f, 0.0f, 0.192f, 0.0f, 0.0f, 0.028f, 9, be.mountKnobSpin, SILVER, STEEL);
-
-        // Tube rides on the saddle; its optical axis is the Dec frame -Z, scaled to block size.
+        // OTA on the saddle: its optical axis is local +Z (tube model looks down -Z, pre-rotated 180 deg).
         if (state.getValue(TelescopePartBlock.HAS_TUBE)) {
             pose.pushPose();
-            pose.translate(0f, 0.175f, 0f);
+            pose.translate(DEC_SHAFT_X, DEC_TUBE_Y, 0f);
+            pose.mulPose(Axis.YP.rotationDegrees(180f));
             pose.scale(0.50f, 0.50f, 0.50f);
             d.m = pose.last().pose();
             renderTube(d, state, be, tSec);
             pose.popPose();
             d.m = pose.last().pose();
         }
+
         pose.popPose(); // dec rotation
+        d.m = pose.last().pose();
+        pose.popPose(); // dec origin
+        d.m = pose.last().pose();
+        pose.popPose(); // RA rotation
         d.m = pose.last().pose();
         pose.popPose(); // polar frame
         d.m = pose.last().pose();
-        pose.popPose(); // yaw frame
+        pose.popPose(); // base
+        d.m = pose.last().pose();
     }
 
     /** One realistic silver counterweight disc with chamfered edges, hub and two black locking knobs. */

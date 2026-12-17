@@ -4,6 +4,7 @@ import com.norelys.cieloreal.CieloRealMod;
 import com.norelys.cieloreal.astronomy.Astro;
 import com.norelys.cieloreal.astronomy.ConstellationCatalog;
 import com.norelys.cieloreal.astronomy.DeepSkyCatalog;
+import com.norelys.cieloreal.astronomy.DsoCutoutCatalog;
 import com.norelys.cieloreal.astronomy.Meteors;
 import com.norelys.cieloreal.astronomy.SkyPhotometry;
 import com.norelys.cieloreal.astronomy.SkySnapshot;
@@ -90,7 +91,7 @@ public final class SkyGL {
             "    if (uBodyKind == 1 && uHasMaps == 1) {\n" +
             "      // Stellarium IS_MOON: tangent-space normal map for real crater relief\n" +
             "      vec3 nm = texture(uNormals, uv).rgb - vec3(0.5);\n" +
-            "      nb = normalize(nX * nm.x - nY * nm.y + n * nm.z);\n" +
+            "      nb = normalize(nX * nm.x + nY * nm.y + n * nm.z);\n" +
             "    }\n" +
             "    float lit;\n" +
             "    if (uBodyKind == 1) {\n" +
@@ -135,6 +136,10 @@ public final class SkyGL {
             "    float gain = uBodyKind == 1 ? 1.05 : 1.6;\n" +
             "    vec3 col = texLit * vColor.rgb * (amb + gain * lit) * uDayDim;\n" +
             "    fragColor = vec4(col, vColor.a);\n" +
+            "  } else if (uMode == 3) {\n" +
+            "    // Deep-sky cutout: additive over black sky (Stellarium alphaBlend=true), no circular mask or limb darkening.\n" +
+            "    vec4 t = texture(uTex, vec2(vUv.x, 1.0 - vUv.y));\n" +
+            "    fragColor = vec4(t.rgb * vColor.rgb, 1.0);\n" +
             "  } else if (uMode == 5) {\n" +
             "    vec2 p = vUv * 2.0 - 1.0; float r2 = dot(p, p); if (r2 > 1.0) discard;\n" +
             "    // Sharp pinpoint star without aura or soft halo.\n" +
@@ -535,11 +540,16 @@ public final class SkyGL {
 
     private void drawDso(SkySnapshot snap, ChartMath.Proj proj, Options opt, double pxScale, SkyPhotometry.State phot, boolean planis) {
         DeepSkyCatalog cat = DeepSkyCatalog.get();
+        DsoCutoutCatalog cuts = DsoCutoutCatalog.get();
         SkyTextures tex = SkyTextures.get();
+        double[][] q = new double[4][2];
         double[] out = new double[2];
         double m00 = snap.eqJ2000ToHorizon.get(0, 0), m01 = snap.eqJ2000ToHorizon.get(0, 1), m02 = snap.eqJ2000ToHorizon.get(0, 2);
         double m10 = snap.eqJ2000ToHorizon.get(1, 0), m11 = snap.eqJ2000ToHorizon.get(1, 1), m12 = snap.eqJ2000ToHorizon.get(1, 2);
         double m20 = snap.eqJ2000ToHorizon.get(2, 0), m21 = snap.eqJ2000ToHorizon.get(2, 1), m22 = snap.eqJ2000ToHorizon.get(2, 2);
+        double dsoDim = 1.0 - opt.worldLightLevel * 0.98;
+
+        // Pass 1: clean soft marker for small objects / objects without a Stellarium cutout.
         b.reset();
         for (DeepSkyCatalog.Dso d : cat.all()) {
             double bx = d.vec[0], by = d.vec[1], bz = d.vec[2];
@@ -560,14 +570,14 @@ public final class SkyGL {
                 alpha = optFactor * SkyPhotometry.smoothstep(0.15, 1.65, contrast) * phot.skyTransmission;
                 if (alpha <= 0.015) continue;
             }
-            if (!planis && proj.mode == 0 && (opt.scoping || d.majorArcMin * (proj.vpH / proj.fovDeg) / 60.0 >= 5.0)) {
-                continue;
-            }
+            double rawPx = Math.max(8.0, d.majorArcMin) * (proj.vpH / proj.fovDeg) / 60.0;
+            DsoCutoutCatalog.Cutout cutout = cuts.get(d.label);
+            boolean photoWillDraw = cutout != null && !planis && proj.mode == 0
+                    && (opt.scoping || rawPx >= 5.0) && alpha > 0.015;
+            if (photoWillDraw) continue;
             float[] col = d.color();
             double sizePx = planis ? Astro.clamp(2.6 + d.majorArcMin * 0.025, 2.6, 7.0) * pxScale
-                                   : Astro.clamp(d.majorArcMin * (proj.vpH / proj.fovDeg) / 60.0, 1.7 * pxScale, 12.0 * pxScale);
-            // Dim deep-sky objects when the sky is bright (daylight). worldLightLevel: 0 = night, 1 = day.
-            double dsoDim = 1.0 - opt.worldLightLevel * 0.98;
+                                   : Astro.clamp(rawPx * 0.55, 1.7 * pxScale, Math.min(proj.vpH * 0.14, 90.0 * pxScale));
             double inten = Astro.clamp(0.28 + 0.05 * (9.0 - d.mag), 0.12, 0.68) * alpha * dsoDim;
             float dsoDesat = opt.telescopeMagBoost > 0.01 ? 0.55f : 0.22f;
             float luma = 0.299f * col[0] + 0.587f * col[1] + 0.114f * col[2];
@@ -578,17 +588,18 @@ public final class SkyGL {
         }
         drawBatch(b, 4, 0, true);
 
+        // Pass 2: Stellarium-style photographic cutouts (worldCoords quads, additive over black sky).
         if (planis || proj.mode != 0) return;
         for (DeepSkyCatalog.Dso d : cat.all()) {
-            double bx = d.vec[0], by = d.vec[1], bz = d.vec[2];
-            double e = m00*bx + m01*by + m02*bz, nn = m10*bx + m11*by + m12*bz, uu = m20*bx + m21*by + m22*bz;
-            if (uu < opt.minSinAlt) continue;
-            if (!proj.project(e, nn, uu, out)) continue;
-            if (out[0] < -1.35 || out[0] > 1.35 || out[1] < -1.35 || out[1] > 1.35) continue;
+            DsoCutoutCatalog.Cutout cutout = cuts.get(d.label);
+            if (cutout == null) continue;
             double rawPx = Math.max(8.0, d.majorArcMin) * (proj.vpH / proj.fovDeg) / 60.0;
             if (!opt.scoping && rawPx < 5.0) continue;
             double alpha = 1.0;
             if (phot != null) {
+                double bx = d.vec[0], by = d.vec[1], bz = d.vec[2];
+                double nn = m10*bx + m11*by + m12*bz, uu = m20*bx + m21*by + m22*bz;
+                if (uu < opt.minSinAlt) continue;
                 double altDeg = Math.toDegrees(Math.asin(Astro.clamp(uu, -1.0, 1.0)));
                 double extMag = 0.6 * SkyPhotometry.EXTINCTION_K * (SkyPhotometry.airmass(Math.max(0.5, altDeg)) - 1.0);
                 double areaArcMin2 = (Math.PI / 4.0) * Math.max(0.1, d.majorArcMin) * Math.max(0.1, d.minorArcMin);
@@ -598,30 +609,29 @@ public final class SkyGL {
                 alpha = optFactor * SkyPhotometry.smoothstep(0.15, 1.65, contrast) * phot.skyTransmission;
                 if (alpha <= 0.015) continue;
             }
-            int dsoTex = tex.dsoSurveyTexture(d);
-            double halfPx = Astro.clamp(rawPx * 0.65, 5.0 * pxScale, proj.vpH * 0.65);
-            double pa = Math.toRadians(Double.isNaN(d.posAngleDeg) ? 0.0 : d.posAngleDeg);
-            double ca = Math.cos(pa), sa = Math.sin(pa);
-            double rx = halfPx * proj.ndcPerPxX, ry = halfPx * proj.ndcPerPxY;
-            float[] col = d.color();
-            float dsoDesat = opt.telescopeMagBoost > 0.01 ? 0.78f : 0.25f;
-            float luma = 0.299f * col[0] + 0.587f * col[1] + 0.114f * col[2];
-            // Low zoom/aperture keeps nebulae muted/opaque; higher telescope zoom & aperture brightens details.
+            boolean ok = true;
+            for (int k = 0; k < 4; k++) {
+                double ra = Math.toRadians(cutout.worldCoords[k][0]);
+                double dec = Math.toRadians(cutout.worldCoords[k][1]);
+                double[] v = Astro.raDecToVec(ra, dec);
+                double e = m00*v[0] + m01*v[1] + m02*v[2];
+                double nn = m10*v[0] + m11*v[1] + m12*v[2];
+                double uu = m20*v[0] + m21*v[1] + m22*v[2];
+                if (uu <= 0.0 || !proj.project(e, nn, uu, q[k]) || Math.abs(q[k][0]) > 4.0 || Math.abs(q[k][1]) > 4.0) { ok = false; break; }
+            }
+            if (!ok) continue;
+            // True photo colours (no type-colour tint); brightness follows magnitude/zoom/daylight.
             double zoomBright = opt.scoping ? Astro.clamp(0.48 + (70.0 / Math.max(0.5, proj.fovDeg)) * 0.018 + opt.telescopeMagBoost * 0.10, 0.45, 1.35) : 0.35;
-            // Dim deep-sky survey textures when the sky is bright (daylight). worldLightLevel: 0 = night, 1 = day.
-            double dsoDim = 1.0 - opt.worldLightLevel * 0.98;
-            float inten = (float) (Astro.clamp(0.38 + 0.05 * (9.5 - d.mag), 0.18, 0.95) * alpha * zoomBright * dsoDim);
-            float fr = (luma + (col[0] - luma) * dsoDesat) * inten;
-            float fg = (luma + (col[1] - luma) * dsoDesat) * inten;
-            float fb = (luma + (col[2] - luma) * dsoDesat) * inten;
+            float inten = (float) (Astro.clamp(0.55 + 0.055 * (9.5 - d.mag), 0.28, 1.12) * alpha * zoomBright * dsoDim);
+            int dsoTex = tex.dsoCutout(cutout.file);
             b.reset();
-            float x0 = (float)(out[0] + (-ca + sa) * rx), y0 = (float)(out[1] + (-sa - ca) * ry);
-            float x1 = (float)(out[0] + ( ca + sa) * rx), y1 = (float)(out[1] + ( sa - ca) * ry);
-            float x2 = (float)(out[0] + ( ca - sa) * rx), y2 = (float)(out[1] + ( sa + ca) * ry);
-            float x3 = (float)(out[0] + (-ca - sa) * rx), y3 = (float)(out[1] + (-sa + ca) * ry);
-            vertex(b, x0, y0, 0f, 0f, fr, fg, fb, 1f); vertex(b, x1, y1, 1f, 0f, fr, fg, fb, 1f); vertex(b, x2, y2, 1f, 1f, fr, fg, fb, 1f);
-            vertex(b, x0, y0, 0f, 0f, fr, fg, fb, 1f); vertex(b, x2, y2, 1f, 1f, fr, fg, fb, 1f); vertex(b, x3, y3, 0f, 1f, fr, fg, fb, 1f);
-            drawBatch(b, 1, dsoTex, true);
+            vertex(b, (float)q[0][0], (float)q[0][1], 0f, 0f, inten, inten, inten, 1f);
+            vertex(b, (float)q[1][0], (float)q[1][1], 1f, 0f, inten, inten, inten, 1f);
+            vertex(b, (float)q[2][0], (float)q[2][1], 1f, 1f, inten, inten, inten, 1f);
+            vertex(b, (float)q[0][0], (float)q[0][1], 0f, 0f, inten, inten, inten, 1f);
+            vertex(b, (float)q[2][0], (float)q[2][1], 1f, 1f, inten, inten, inten, 1f);
+            vertex(b, (float)q[3][0], (float)q[3][1], 0f, 1f, inten, inten, inten, 1f);
+            drawBatch(b, 3, dsoTex, true);
         }
     }
 

@@ -16,6 +16,8 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :compileTestJava
 > Task :processTestResources NO-SOURCE
 > Task :testClasses
+> Task :remapJar
+> Task :remapSourcesJar
 
 > Task :test
 
@@ -77,10 +79,8 @@ SearchTest > searchFindsMessierWithAndWithoutSpace() PASSED
 
 > Task :validateAccessWidener NO-SOURCE
 > Task :check
-> Task :remapJar
-> Task :remapSourcesJar
 > Task :assemble
 > Task :build
 
-BUILD SUCCESSFUL in 1m 7s
+BUILD SUCCESSFUL in 2m 7s
 9 actionable tasks: 9 executed

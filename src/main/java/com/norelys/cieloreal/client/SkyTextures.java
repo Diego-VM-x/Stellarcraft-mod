@@ -38,7 +38,7 @@ public final class SkyTextures {
     public static SkyTextures get() { return INSTANCE; }
 
     private boolean loaded = false;
-    private int milkyway = 0, moon = 0, moonHd = 0, white = 0, saturnRing = 0;
+    private int milkyway = 0, moon = 0, moonHd = 0, moonNormals = 0, moonHorizon = 0, white = 0, saturnRing = 0;
     private int dsoGalaxy = 0, dsoNebula = 0, dsoPlanetary = 0, dsoGlobular = 0, dsoCluster = 0;
     private boolean moonHdTried = false;
     private final Map<String, Integer> bodyTex = new HashMap<>();
@@ -62,6 +62,8 @@ public final class SkyTextures {
         white = makeWhite();
         milkyway = load("milkyway.jpg", true);
         moon = load("moon.jpg", false);
+        moonNormals = load("moon_normals.png", false);
+        moonHorizon = load("moon_horizon.png", false);
         saturnRing = load("saturn_ring.png", false);
         for (String n : new String[]{"sun", "mercury", "venus", "mars", "jupiter", "saturn", "uranus", "neptune"}) {
             bodyTex.put(n, load(n + ".jpg", false));
@@ -83,6 +85,8 @@ public final class SkyTextures {
         }
         return moonHd != 0 ? moonHd : (moon != 0 ? moon : white);
     }
+    public int moonNormals() { ensureLoaded(); return moonNormals; }
+    public int moonHorizon() { ensureLoaded(); return moonHorizon; }
     public int milkyway() { ensureLoaded(); return milkyway; }
     public int saturnRing() { ensureLoaded(); return saturnRing; }
     /**

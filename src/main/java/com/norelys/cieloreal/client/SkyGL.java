@@ -52,6 +52,7 @@ public final class SkyGL {
             "void main(){ gl_Position = vec4(aPos, 0.0, 1.0); vUv = aUv; vColor = aColor; }\n";
     private static final String FRAG = "#version 150 core\n" +
             "uniform sampler2D uTex; uniform int uMode; uniform vec2 uLightDir; uniform float uLightZ;\n" +
+"uniform sampler2D uNormals; uniform sampler2D uHorizonMap; uniform int uHasMaps;\n" +
             "uniform vec3 uCamF, uCamR, uCamU; uniform vec2 uTanXY;\n" +
             "uniform int uBodyKind;\n" +
             "uniform vec3 uZenith, uHorizon, uGround, uWarmCol, uAntiCol;\n" +
@@ -75,20 +76,64 @@ public final class SkyGL {
 "  }\n" +
             "  else if (uMode == 2) {\n" +
             "    vec2 p = vUv * 2.0 - 1.0; float r2 = dot(p, p); if (r2 > 1.0) discard;\n" +
-            "    vec4 t = texture(uTex, vec2(vUv.x, 1.0 - vUv.y));\n" +
             "    float z = sqrt(max(0.0, 1.0 - r2)); vec3 n = vec3(p.x, p.y, z);\n" +
             "    vec3 L = normalize(vec3(uLightDir.x, uLightDir.y, uLightZ));\n" +
-            "    float l = max(dot(n, L), 0.0);\n" +
-            "    // Phase comes from Lambert shading on the sphere (terminator), not a 2D mask\n" +
-            "    // 3D crater relief from height texture\n" +
-            "    vec4 tex = texture(uTex, vec2(vUv.x, 1.0 - vUv.y)); float h = dot(tex.rgb, vec3(0.299, 0.587, 0.114));\n" +
-            "    vec4 texX = texture(uTex, vec2(vUv.x + 0.008, 1.0 - vUv.y)); float hx = dot(texX.rgb, vec3(0.299, 0.587, 0.114));\n" +
-            "    vec4 texY = texture(uTex, vec2(vUv.x, 1.0 - vUv.y + 0.008)); float hy = dot(texY.rgb, vec3(0.299, 0.587, 0.114));\n" +
-            "    vec3 bumpN = normalize(vec3((hx - h) * 2.0, (hy - h) * 2.0, 0.5));\n" +
-            "    float bump = pow(max(dot(bumpN, L), 0.0), 1.5) * 0.8;\n" +
-            "    float lit = smoothstep(0.0, 0.06, l + bump);\n" +
+            "    // Moon uses Stellarium spherical selenographic UVs: visible face centred on lon 0, north up.\n" +
+            "    vec2 uv;\n" +
+            "    if (uBodyKind == 1) uv = vec2(atan(n.x, n.z) / (2.0 * 3.14159265) + 0.5, 0.5 - asin(clamp(n.y, -1.0, 1.0)) / 3.14159265);\n" +
+            "    else uv = vec2(vUv.x, 1.0 - vUv.y);\n" +
+            "    vec4 t = texture(uTex, uv);\n" +
+            "    vec3 pole = vec3(0.0, 1.0, 0.0);\n" +
+            "    vec3 nX = normalize(cross(pole, n));\n" +
+            "    vec3 nY = cross(n, nX);\n" +
+            "    vec3 nb = n;\n" +
+            "    if (uBodyKind == 1 && uHasMaps == 1) {\n" +
+            "      // Stellarium IS_MOON: tangent-space normal map for real crater relief\n" +
+            "      vec3 nm = texture(uNormals, uv).rgb - vec3(0.5);\n" +
+            "      nb = normalize(nX * nm.x - nY * nm.y + n * nm.z);\n" +
+            "    }\n" +
+            "    float lit;\n" +
+            "    if (uBodyKind == 1) {\n" +
+            "      // Oren-Nayar rough-surface reflectance (very flat full moon, soft realistic terminator)\n" +
+            "      float rough = 0.95; float s2 = rough * rough;\n" +
+            "      float A = 1.0 - 0.5 * s2 / (s2 + 0.33); float B = 0.45 * s2 / (s2 + 0.09);\n" +
+            "      vec3 V = vec3(0.0, 0.0, 1.0);\n" +
+            "      float cL = dot(nb, L);\n" +
+            "      float cV = max(dot(nb, V), 0.0);\n" +
+            "      if (cL > 0.0) {\n" +
+            "        float thL = acos(clamp(cL, -1.0, 1.0)); float thV = acos(clamp(cV, -1.0, 1.0));\n" +
+            "        float al = max(thL, thV); float be = min(thL, thV);\n" +
+            "        float gam = dot(V - nb * cV, L - nb * cL);\n" +
+            "        float ON = A + B * max(0.0, gam) * sin(al) * tan(be);\n" +
+            "        float c32 = 4.0 * al * be / 9.8696044;\n" +
+            "        ON += (1.0 - abs(gam)) * 0.125 * s2 / (s2 + 0.09) * c32 * c32 * tan(0.5 * (al + be));\n" +
+            "        float bt = 2.0 * be / 3.14159265;\n" +
+            "        ON += (1.0 - gam * bt * bt) * 0.17 * s2 / (s2 + 0.13);\n" +
+            "        lit = ON * cL / A;\n" +
+            "      } else { lit = 0.0; }\n" +
+            "      if (uHasMaps == 1) {\n" +
+            "        // Horizon map: terrain shadows in craters near the terminator (N,E,S,W quadrants in RGBA)\n" +
+            "        vec4 hm = (texture(uHorizonMap, uv) - 0.5) * 2.0;\n" +
+            "        vec4 hs = sign(hm) * hm * hm;\n" +
+            "        float sunAz = atan(dot(L, nX), dot(L, nY));\n" +
+            "        float sinSun = cL;\n" +
+            "        float hl; float hr; float alpha;\n" +
+            "        if (sunAz >= 1.5707963) { hl = hs.y; hr = hs.z; alpha = (sunAz - 1.5707963) / 1.5707963; }\n" +
+            "        else if (sunAz >= 0.0) { hl = hs.x; hr = hs.y; alpha = sunAz / 1.5707963; }\n" +
+            "        else if (sunAz <= -1.5707963) { hl = hs.z; hr = hs.w; alpha = (sunAz + 3.14159265) / 1.5707963; }\n" +
+            "        else { hl = hs.w; hr = hs.x; alpha = (sunAz + 1.5707963) / 1.5707963; }\n" +
+            "        float el = asin(clamp(hl, -1.0, 1.0));\n" +
+            "        el += (asin(clamp(hr, -1.0, 1.0)) - el) * alpha;\n" +
+            "        if (sinSun < sin(el)) lit = 0.0;\n" +
+            "      }\n" +
+            "    } else {\n" +
+            "      // Lambert terminator for planets\n" +
+            "      lit = max(dot(n, L), 0.0);\n" +
+            "    }\n" +
             "    vec3 texLit = pow(max(t.rgb, vec3(0.001)), vec3(0.88));\n" +
-            "    float amb = uBodyKind == 1 ? 0.02 : 0.04; float bodyDim = uDayDim; vec3 col = texLit * vColor.rgb * (amb + 1.6 * lit) * bodyDim;\n" +
+            "    float amb = uBodyKind == 1 ? 0.02 : 0.04;\n" +
+            "    float gain = uBodyKind == 1 ? 1.05 : 1.6;\n" +
+            "    vec3 col = texLit * vColor.rgb * (amb + gain * lit) * uDayDim;\n" +
             "    fragColor = vec4(col, vColor.a);\n" +
             "  } else if (uMode == 5) {\n" +
             "    vec2 p = vUv * 2.0 - 1.0; float r2 = dot(p, p); if (r2 > 1.0) discard;\n" +
@@ -131,7 +176,7 @@ public final class SkyGL {
             "}\n";
 
     private int program = 0, vao = 0, vbo = 0;
-    private int uMode = -1, uTex = -1, uLightDir = -1, uLightZ = -1, uBodyKind = -1, uIllum = -1, uDayDim = -1;
+    private int uMode = -1, uTex = -1, uNormals = -1, uHorizonMap = -1, uHasMaps = -1, uLightDir = -1, uLightZ = -1, uBodyKind = -1, uIllum = -1, uDayDim = -1;
     private int uCamF = -1, uCamR = -1, uCamU = -1, uTanXY = -1;
     private int uZenith = -1, uHorizon = -1, uGround = -1, uWarmCol = -1, uAntiCol = -1;
     private int uSunDir = -1, uMoonDir = -1, uOcHor = -1, uOcZen = -1, uOcGround = -1;
@@ -183,6 +228,7 @@ public final class SkyGL {
             uIllum = GL20.glGetUniformLocation(program, "uIllum");
             uDayDim = GL20.glGetUniformLocation(program, "uDayDim");
             uTex = GL20.glGetUniformLocation(program, "uTex");
+            uNormals = loc("uNormals"); uHorizonMap = loc("uHorizonMap"); uHasMaps = loc("uHasMaps");
             uLightDir = GL20.glGetUniformLocation(program, "uLightDir");
             uLightZ = GL20.glGetUniformLocation(program, "uLightZ");
             uCamF = loc("uCamF"); uCamR = loc("uCamR"); uCamU = loc("uCamU"); uTanXY = loc("uTanXY");
@@ -685,7 +731,25 @@ public final class SkyGL {
             GL20.glUniform1f(uLightZ, lz);
             GL20.glUniform1f(uIllum, (float) body.illumination);
             GL20.glUniform1f(uDayDim, (float) (1.0 - opt.worldLightLevel * 0.95));
-            drawDisk(tmp[0], tmp[1], radiusPx, texture, cr, cg, cb, lx, ly, lz, proj, pxScale, body.isMoon());
+            // Lunar relief maps: normal map + horizon (terrain shadow) map on units 1 and 2, like Stellarium.
+            boolean moonMaps = body.isMoon() && tex.moonNormals() != 0 && tex.moonHorizon() != 0;
+            GL20.glUniform1i(uHasMaps, moonMaps ? 1 : 0);
+            if (moonMaps) {
+                GL13.glActiveTexture(GL13.GL_TEXTURE1);
+                GL11.glBindTexture(GL11.GL_TEXTURE_2D, tex.moonNormals());
+                GL20.glUniform1i(uNormals, 1);
+                GL13.glActiveTexture(GL13.GL_TEXTURE2);
+                GL11.glBindTexture(GL11.GL_TEXTURE_2D, tex.moonHorizon());
+                GL20.glUniform1i(uHorizonMap, 2);
+                GL13.glActiveTexture(GL13.GL_TEXTURE0);
+                GL11.glBindTexture(GL11.GL_TEXTURE_2D, texture);
+            }
+            // Venus y Mercurio solo muestran disco con fases por telescopio (scoping).
+            // A visión normal son demasiado pequeños para apreciar fases; solo brillan como puntos.
+            boolean showPhaseDisk = opt.scoping || !("venus".equals(body.id) || "mercury".equals(body.id));
+            if (showPhaseDisk) {
+                drawDisk(tmp[0], tmp[1], radiusPx, texture, cr, cg, cb, lx, ly, lz, proj, pxScale, body.isMoon());
+            }
             if ("jupiter".equals(body.id) && opt.scoping && radiusPx >= 3.5 * pxScale) {
                 drawGalileanMoons(snap.jdUtc, tmp[0], tmp[1], radiusPx, bri, proj, pxScale);
             }

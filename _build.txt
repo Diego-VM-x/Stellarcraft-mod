@@ -8,5 +8,5 @@ Fabric Loom: 1.7.4
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
-BUILD SUCCESSFUL in 28s
+BUILD SUCCESSFUL in 48s
 1 actionable task: 1 executed

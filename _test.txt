@@ -72,5 +72,5 @@ SearchTest > searchFindsStarsAndPlanetsWithSpanishAccents() PASSED
 
 SearchTest > searchFindsMessierWithAndWithoutSpace() PASSED
 
-BUILD SUCCESSFUL in 36s
+BUILD SUCCESSFUL in 51s
 4 actionable tasks: 4 executed
